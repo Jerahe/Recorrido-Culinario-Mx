@@ -35,10 +35,12 @@ import androidx.compose.material.icons.rounded.Deck
 import androidx.compose.material.icons.rounded.Eco
 import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.Groups
+import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.LocalDining
 import androidx.compose.material.icons.rounded.LocalFireDepartment
 import androidx.compose.material.icons.rounded.LocationOn
 import androidx.compose.material.icons.rounded.MenuBook
+import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.SearchOff
 import androidx.compose.material.icons.rounded.Storefront
@@ -72,6 +74,7 @@ import androidx.compose.ui.unit.dp
 import com.example.R
 import com.example.data.catalog.BlogContent
 import com.example.ui.theme.MesaTheme
+import com.example.data.model.AppLanguage
 import com.example.data.model.CuisineCategory
 import com.example.data.model.CulinaryZone
 import com.example.data.model.DiningOccasion
@@ -81,6 +84,8 @@ import com.example.data.model.SortOption
 import com.example.ui.components.EmptyStateCard
 import com.example.ui.components.HeroRestaurantCard
 import com.example.ui.components.RestaurantListCard
+import com.example.ui.i18n.LocalAppLanguage
+import com.example.ui.i18n.labelRes
 import com.example.ui.state.FilterState
 import com.example.ui.state.RecorridoUiState
 import java.util.Calendar
@@ -110,11 +115,17 @@ fun ExploreScreen(
     onClearFilters: () -> Unit,
     onSurpriseMe: () -> Unit,
     onOpenPreferences: () -> Unit,
+    onToggleLanguage: () -> Unit,
+    onOpenTours: () -> Unit,
+    onShuffleRecommendations: () -> Unit,
     onOpenRestaurant: (String) -> Unit,
     onToggleFavorite: (ScoredRestaurant) -> Unit,
     onOpenBlog: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    var showSortMenu by remember { mutableStateOf(false) }
+    val filters = uiState.filters
+    val currentLanguage = LocalAppLanguage.current
     val greetingRes = remember {
         val hour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY)
         when {
@@ -123,8 +134,6 @@ fun ExploreScreen(
             else -> R.string.greeting_evening
         }
     }
-    var showSortMenu by remember { mutableStateOf(false) }
-    val filters = uiState.filters
 
     Box(
         modifier = modifier.fillMaxSize(),
@@ -164,49 +173,58 @@ fun ExploreScreen(
                         )
                     }
 
+                    // Top row: time-of-day greeting on the left + ES/EN language button & preferences on the right
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = stringResource(greetingRes),
-                                style = MaterialTheme.typography.labelMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                            Text(
-                                text = stringResource(R.string.explore_headline),
-                                style = MaterialTheme.typography.headlineLarge,
-                                color = MaterialTheme.colorScheme.onBackground,
-                            )
-                        }
-
-                        Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            text = stringResource(greetingRes),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.weight(1f),
+                        )
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(2.dp),
+                        ) {
                             Surface(
-                                modifier = Modifier
-                                    .clip(RoundedCornerShape(50.dp))
-                                    .testTag("surprise_me_button")
-                                    .clickable(onClick = onSurpriseMe),
+                                onClick = onToggleLanguage,
                                 shape = RoundedCornerShape(50.dp),
-                                color = MaterialTheme.colorScheme.primaryContainer,
+                                color = if (currentLanguage == AppLanguage.EN) {
+                                    MesaTheme.colors.brandBlack
+                                } else {
+                                    MaterialTheme.colorScheme.surfaceVariant
+                                },
+                                modifier = Modifier
+                                    .height(48.dp)
+                                    .testTag("language_toggle_button"),
                             ) {
                                 Row(
-                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                                    modifier = Modifier.padding(horizontal = 12.dp),
                                     verticalAlignment = Alignment.CenterVertically,
                                     horizontalArrangement = Arrangement.spacedBy(5.dp),
                                 ) {
                                     Icon(
-                                        imageVector = Icons.Rounded.Casino,
-                                        contentDescription = null,
-                                        tint = MaterialTheme.colorScheme.primary,
+                                        imageVector = Icons.Rounded.Language,
+                                        contentDescription = stringResource(R.string.language_toggle_cd),
+                                        tint = if (currentLanguage == AppLanguage.EN) {
+                                            MesaTheme.colors.brandYellow
+                                        } else {
+                                            MaterialTheme.colorScheme.onSurfaceVariant
+                                        },
                                         modifier = Modifier.size(16.dp),
                                     )
                                     Text(
-                                        text = stringResource(R.string.action_surprise),
-                                        style = MaterialTheme.typography.labelMedium,
-                                        color = MaterialTheme.colorScheme.onPrimaryContainer,
-                                        fontWeight = FontWeight.SemiBold,
+                                        text = "${stringResource(R.string.language_chip_es)} / ${stringResource(R.string.language_chip_en)}",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = if (currentLanguage == AppLanguage.EN) {
+                                            MesaTheme.colors.brandYellow
+                                        } else {
+                                            MaterialTheme.colorScheme.onSurface
+                                        },
+                                        fontWeight = FontWeight.Bold,
                                     )
                                 }
                             }
@@ -219,6 +237,50 @@ fun ExploreScreen(
                                     imageVector = Icons.Outlined.Tune,
                                     contentDescription = stringResource(R.string.action_settings),
                                     tint = MaterialTheme.colorScheme.onSurface,
+                                )
+                            }
+                        }
+                    }
+
+                    // Headline row + Surprise me button
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(
+                            text = stringResource(R.string.explore_headline),
+                            style = MaterialTheme.typography.headlineLarge,
+                            color = MaterialTheme.colorScheme.onBackground,
+                            modifier = Modifier.weight(1f),
+                        )
+
+                        Spacer(modifier = Modifier.width(8.dp))
+
+                        Surface(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(50.dp))
+                                .testTag("surprise_me_button")
+                                .clickable(onClick = onSurpriseMe),
+                            shape = RoundedCornerShape(50.dp),
+                            color = MaterialTheme.colorScheme.primaryContainer,
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(5.dp),
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Rounded.Casino,
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.primary,
+                                    modifier = Modifier.size(16.dp),
+                                )
+                                Text(
+                                    text = stringResource(R.string.action_surprise),
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                    fontWeight = FontWeight.SemiBold,
                                 )
                             }
                         }
@@ -334,7 +396,7 @@ fun ExploreScreen(
                                     fontWeight = FontWeight.Bold,
                                 )
                                 Text(
-                                    text = BlogContent.FEATURE_TITLE,
+                                    text = BlogContent.featureTitle(currentLanguage),
                                     style = MaterialTheme.typography.titleMedium,
                                     color = MaterialTheme.colorScheme.onSecondaryContainer,
                                 )
@@ -374,7 +436,7 @@ fun ExploreScreen(
                             FilterChip(
                                 selected = selected,
                                 onClick = { onToggleOccasion(occasion) },
-                                label = { Text(occasion.label) },
+                                label = { Text(stringResource(occasion.labelRes)) },
                                 leadingIcon = {
                                     Icon(
                                         imageVector = occasionIcon(occasion),
@@ -422,7 +484,7 @@ fun ExploreScreen(
                             FilterChip(
                                 selected = selected,
                                 onClick = { onToggleCategory(category) },
-                                label = { Text(category.label) },
+                                label = { Text(stringResource(category.labelRes)) },
                                 shape = RoundedCornerShape(50.dp),
                                 colors = FilterChipDefaults.filterChipColors(
                                     selectedContainerColor = MaterialTheme.colorScheme.secondary,
@@ -469,7 +531,7 @@ fun ExploreScreen(
                             FilterChip(
                                 selected = selected,
                                 onClick = { onToggleZone(zone) },
-                                label = { Text(zone.label) },
+                                label = { Text(stringResource(zone.labelRes)) },
                                 shape = RoundedCornerShape(50.dp),
                                 modifier = Modifier.testTag("zone_chip_${zone.name}"),
                             )
@@ -572,7 +634,15 @@ fun ExploreScreen(
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
                             Text(
-                                text = stringResource(R.string.results_count_fmt, uiState.filteredResults.size),
+                                text = if (filters.hasActiveFilters) {
+                                    stringResource(R.string.results_count_fmt, uiState.filteredResults.size)
+                                } else {
+                                    stringResource(
+                                        R.string.results_random_fmt,
+                                        uiState.homeRecommendations.size,
+                                        uiState.allScored.size,
+                                    )
+                                },
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -595,33 +665,62 @@ fun ExploreScreen(
                         }
                     }
 
-                    Box {
+                    if (!filters.hasActiveFilters) {
                         Surface(
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(12.dp))
-                                .testTag("sort_button")
-                                .clickable { showSortMenu = true },
+                            onClick = onShuffleRecommendations,
                             shape = RoundedCornerShape(12.dp),
-                            color = MaterialTheme.colorScheme.surfaceVariant,
+                            color = MaterialTheme.colorScheme.primaryContainer,
+                            modifier = Modifier
+                                .height(48.dp)
+                                .testTag("shuffle_recommendations_button"),
                         ) {
                             Row(
-                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                                modifier = Modifier.padding(horizontal = 12.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(5.dp),
                             ) {
                                 Icon(
-                                    imageVector = Icons.AutoMirrored.Rounded.Sort,
-                                    contentDescription = stringResource(R.string.sort_label),
+                                    imageVector = Icons.Rounded.Refresh,
+                                    contentDescription = stringResource(R.string.action_shuffle),
                                     modifier = Modifier.size(16.dp),
-                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    tint = MaterialTheme.colorScheme.primary,
                                 )
                                 Text(
-                                    text = filters.sortOption.label,
+                                    text = stringResource(R.string.action_shuffle),
                                     style = MaterialTheme.typography.labelMedium,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                    fontWeight = FontWeight.SemiBold,
                                 )
                             }
                         }
+                    } else {
+                        Box {
+                            Surface(
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(12.dp))
+                                    .testTag("sort_button")
+                                    .clickable { showSortMenu = true },
+                                shape = RoundedCornerShape(12.dp),
+                                color = MaterialTheme.colorScheme.surfaceVariant,
+                            ) {
+                                Row(
+                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(5.dp),
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.AutoMirrored.Rounded.Sort,
+                                        contentDescription = stringResource(R.string.sort_label),
+                                        modifier = Modifier.size(16.dp),
+                                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    )
+                                    Text(
+                                        text = stringResource(filters.sortOption.labelRes),
+                                        style = MaterialTheme.typography.labelMedium,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    )
+                                }
+                            }
 
                         DropdownMenu(
                             expanded = showSortMenu,
@@ -646,7 +745,7 @@ fun ExploreScreen(
                                                         },
                                                     ),
                                             )
-                                            Text(option.label)
+                                            Text(stringResource(option.labelRes))
                                         }
                                     },
                                     onClick = {
@@ -657,10 +756,17 @@ fun ExploreScreen(
                             }
                         }
                     }
+                    }
                 }
             }
 
-            if (uiState.filteredResults.isEmpty()) {
+            val displayedResults = if (filters.hasActiveFilters) {
+                uiState.filteredResults
+            } else {
+                uiState.homeRecommendations
+            }
+
+            if (displayedResults.isEmpty()) {
                 item(key = "empty") {
                     EmptyStateCard(
                         icon = Icons.Rounded.SearchOff,
@@ -672,12 +778,33 @@ fun ExploreScreen(
                     )
                 }
             } else {
-                items(uiState.filteredResults, key = { it.restaurant.id }) { scored ->
+                items(displayedResults, key = { it.restaurant.id }) { scored ->
                     RestaurantListCard(
                         scored = scored,
                         onClick = { onOpenRestaurant(scored.restaurant.id) },
                         onToggleFavorite = { onToggleFavorite(scored) },
                         modifier = Modifier.padding(horizontal = 20.dp, vertical = 7.dp),
+                    )
+                }
+            }
+
+            // Uploaded "TOURS Y GUIAS" banner button at the bottom of the app
+            item(key = "tours_banner") {
+                Surface(
+                    onClick = onOpenTours,
+                    shape = MaterialTheme.shapes.large,
+                    color = androidx.compose.ui.graphics.Color(0xFF2075B2),
+                    shadowElevation = 2.dp,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 20.dp, vertical = 14.dp)
+                        .testTag("tours_banner_button"),
+                ) {
+                    Image(
+                        painter = painterResource(id = R.drawable.img_tours_guias_banner),
+                        contentDescription = stringResource(R.string.tours_banner_cd),
+                        contentScale = ContentScale.FillWidth,
+                        modifier = Modifier.fillMaxWidth(),
                     )
                 }
             }

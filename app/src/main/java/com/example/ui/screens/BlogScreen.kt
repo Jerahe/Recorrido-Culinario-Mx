@@ -57,6 +57,7 @@ import androidx.compose.ui.unit.dp
 import com.example.R
 import com.example.data.catalog.BlogContent
 import com.example.data.catalog.BlogDishFeature
+import com.example.ui.i18n.LocalAppLanguage
 import com.example.ui.theme.MesaTheme
 
 @Composable
@@ -67,7 +68,8 @@ fun BlogScreen(
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
-    val dishes = BlogContent.fiveDishes
+    val language = LocalAppLanguage.current
+    val dishes = BlogContent.dishes(language)
     val triedCount = dishes.count { it.id in triedDishIds }
     val progress = if (dishes.isNotEmpty()) triedCount.toFloat() / dishes.size.toFloat() else 0f
 
@@ -102,12 +104,12 @@ fun BlogScreen(
                         )
                     }
                     Text(
-                        text = BlogContent.FEATURE_TITLE,
+                        text = BlogContent.featureTitle(language),
                         style = MaterialTheme.typography.displayMedium,
                         color = MaterialTheme.colorScheme.onBackground,
                     )
                     Text(
-                        text = BlogContent.FEATURE_SUBTITLE,
+                        text = BlogContent.featureSubtitle(language),
                         style = MaterialTheme.typography.bodyLarge,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )

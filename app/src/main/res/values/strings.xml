@@ -12,14 +12,17 @@
     <string name="greeting_morning">Buenos días · Desayunos</string>
     <string name="greeting_afternoon">Hora de comida</string>
     <string name="greeting_evening">Antojo nocturno</string>
-    <string name="explore_headline">¿Nos acompañan?</string>
-    <string name="search_placeholder">Buscar lugar, platillo, barrio o ingrediente…</string>
+    <string name="explore_headline">¿Dónde comemos hoy?</string>
+    <string name="default_location_label">Puerto Vallarta y alrededores, Jalisco</string>
+    <string name="search_placeholder">Buscar restaurante, taco, marisco o zona en Vallarta…</string>
     <string name="section_featured">Parada destacada del día</string>
     <string name="section_moods">¿Cuál es tu plan?</string>
     <string name="section_cuisines">Categorías del recorrido</string>
     <string name="section_zones">Rutas por zona</string>
     <string name="section_recommended">Reseñas recomendadas</string>
     <string name="results_count_fmt">%1$d paradas</string>
+    <string name="results_random_fmt">%1$d de %2$d paradas al azar</string>
+    <string name="action_shuffle">Ver otras</string>
     <string name="clear_filters">Limpiar filtros</string>
 
     <!-- Actions & badges -->
@@ -122,7 +125,7 @@
     <string name="prefs_budget_section">Presupuesto habitual</string>
     <string name="prefs_budget_all">Sin límite</string>
     <string name="prefs_about_section">Acerca de la guía</string>
-    <string name="prefs_about_body">Inspirada en Recorrido Culinario Mx: celebrando la riqueza gastronómica de México, desde antojitos de mercado e ingredientes endémicos hasta alta cocina de autor.</string>
+    <string name="prefs_about_body">Inspirada en Recorrido Culinario Mx: guía gastronómica con ubicación predeterminada en Puerto Vallarta y zonas aledañas en Jalisco (Zona Romántica, Centro y Malecón, Versalles, Zona Hotelera, Marina Vallarta, El Pitillal, Mismaloya y Boca de Tomatlán).</string>
     <string name="prefs_info_footer">Tus listas, notas y preferencias se guardan localmente en tu dispositivo.</string>
     <string name="intent_error_map">No se encontró una app de mapas instalada.</string>
     <string name="intent_error_browser">No se pudo abrir el enlace en el navegador.</string>
@@ -135,4 +138,69 @@
     <string name="blog_where_to_try">Dónde probarlo: %1$s</string>
     <string name="blog_mark_tried">Ya lo probé</string>
     <string name="blog_banner_cta">Leer el especial del blog</string>
+
+    <!-- Language -->
+    <string name="language_section">Idioma</string>
+    <string name="language_spanish">Español</string>
+    <string name="language_english">English</string>
+    <string name="language_toggle_cd">Cambiar idioma entre español e inglés</string>
+    <string name="language_chip_es">ES</string>
+    <string name="language_chip_en">EN</string>
+
+    <!-- Remaining UI strings -->
+    <string name="detail_cocktails_mezcal">Mezcal y coctelería</string>
+    <string name="detail_personal_rating_fmt">Tu calificación: %1$d/5 ★</string>
+    <string name="matcher_standout_fmt">%1$s. Destaca por: %2$s.</string>
+    <string name="card_exotic_ingredients_fmt">Ingredientes: %1$s</string>
+    <string name="note_stars_cd_fmt">%1$d estrellas</string>
+    <string name="prefs_budget_eco">$ Económico</string>
+    <string name="prefs_budget_mod">$$ Moderado</string>
+
+    <!-- Categories -->
+    <string name="cat_alta_cocina">Alta cocina</string>
+    <string name="cat_antojitos">Antojitos y tacos</string>
+    <string name="cat_mercados">Mercados y fondas</string>
+    <string name="cat_exotica">Sabores exóticos</string>
+    <string name="cat_mariscos">Mariscos y costa</string>
+    <string name="cat_fusion">Fusión y vinos</string>
+    <string name="cat_cafe_pan">Café y panadería</string>
+
+    <!-- Occasions -->
+    <string name="occ_antojo">Ruta de antojos</string>
+    <string name="occ_cita">Cita especial</string>
+    <string name="occ_amigos">Con amigos</string>
+    <string name="occ_mercado">Explorar mercado</string>
+    <string name="occ_exotico">Probar algo exótico</string>
+    <string name="occ_sobremesa">Sobremesa y café</string>
+
+    <!-- Zones -->
+    <string name="zone_zona_romantica">Zona Romántica</string>
+    <string name="zone_centro_malecon">Centro y Malecón</string>
+    <string name="zone_versalles">Versalles</string>
+    <string name="zone_zona_hotelera">Zona Hotelera</string>
+    <string name="zone_marina_vallarta">Marina Vallarta</string>
+    <string name="zone_el_pitillal">El Pitillal</string>
+    <string name="zone_costa_sur">Mismaloya y Boca</string>
+    <string name="city_pv">Puerto Vallarta, Jal.</string>
+    <string name="city_south_pv">Sur de Vallarta, Jal.</string>
+
+    <!-- Price tiers -->
+    <string name="price_eco_short">Económico</string>
+    <string name="price_mod_short">Moderado</string>
+    <string name="price_esp_short">Especial</string>
+    <string name="price_eco_label">Económico ($120–$260)</string>
+    <string name="price_mod_label">Moderado ($300–$620)</string>
+    <string name="price_esp_label">Especial ($750+)</string>
+
+    <!-- Tours & Certified Guides -->
+    <string name="tours_banner_cd">Tours y guías certificados en Puerto Vallarta</string>
+    <string name="tours_screen_title">Tours y guías certificados</string>
+    <string name="tours_intro">Explora nuestra lista curada de operadores turísticos registrados, tours gastronómicos, excursiones con biólogos certificados y portales oficiales para verificar guías.</string>
+    <string name="tours_cat_official">Verificación oficial</string>
+    <string name="tours_cat_food">Gastronómicos</string>
+    <string name="tours_cat_sea">Mar y snorkel</string>
+    <string name="tours_cat_eco">Sierra y eco</string>
+    <string name="tours_visit_website">Visitar sitio oficial</string>
+    <string name="tours_tip_title">Consejo antes de reservar</string>
+    <string name="tours_tip_body">Pide verificar la credencial federal SECTUR vigente de tu guía. Para Islas Marietas, reserva con anticipación y contempla el brazalete oficial de conservación CONANP.</string>
 </resources>

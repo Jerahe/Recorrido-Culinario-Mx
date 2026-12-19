@@ -57,6 +57,8 @@ import androidx.compose.ui.unit.dp
 import com.example.R
 import com.example.data.model.SavedListType
 import com.example.data.model.ScoredRestaurant
+import com.example.ui.i18n.cityRes
+import com.example.ui.i18n.labelRes
 import com.example.ui.theme.MesaTheme
 import java.util.Locale
 
@@ -291,7 +293,7 @@ fun HeroRestaurantCard(
                         color = Color.White.copy(alpha = 0.2f),
                     ) {
                         Text(
-                            text = "${r.category.label} · ${r.priceTier.symbol}",
+                            text = "${stringResource(r.category.labelRes)} · ${r.priceTier.symbol}",
                             style = MaterialTheme.typography.labelSmall,
                             color = Color.White,
                             modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
@@ -329,7 +331,7 @@ fun HeroRestaurantCard(
                         modifier = Modifier.size(14.dp),
                     )
                     Text(
-                        text = "${r.zone.label}, ${r.zone.city} · ${formatDistance(r.distanceMeters)}",
+                        text = "${stringResource(r.zone.labelRes)}, ${stringResource(r.zone.cityRes)} · ${formatDistance(r.distanceMeters)}",
                         style = MaterialTheme.typography.labelMedium,
                         color = Color.White.copy(alpha = 0.9f),
                     )
@@ -485,7 +487,7 @@ fun RestaurantListCard(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     Text(
-                        text = r.category.label,
+                        text = stringResource(r.category.labelRes),
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.secondary,
                         fontWeight = FontWeight.SemiBold,
@@ -496,7 +498,7 @@ fun RestaurantListCard(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     Text(
-                        text = "${r.zone.label} (${formatDistance(r.distanceMeters)})",
+                        text = "${stringResource(r.zone.labelRes)} (${formatDistance(r.distanceMeters)})",
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 1,
@@ -512,7 +514,10 @@ fun RestaurantListCard(
                         color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.7f),
                     ) {
                         Text(
-                            text = "Ingredientes: ${r.keyIngredients.take(2).joinToString(" · ")}",
+                            text = stringResource(
+                                R.string.card_exotic_ingredients_fmt,
+                                r.keyIngredients.take(2).joinToString(" · "),
+                            ),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onPrimaryContainer,
                             modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),

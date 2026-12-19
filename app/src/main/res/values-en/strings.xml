@@ -1,0 +1,206 @@
+<resources>
+    <string name="app_name">Recorrido Culinario Mx</string>
+    <string name="brand_full_name">Recorrido Culinario Mx</string>
+
+    <!-- Navigation -->
+    <string name="nav_explore">Explore</string>
+    <string name="nav_matcher">Match</string>
+    <string name="nav_blog">Blog</string>
+    <string name="nav_saved">My Route</string>
+
+    <!-- Greetings & headers -->
+    <string name="greeting_morning">Good morning · Breakfast</string>
+    <string name="greeting_afternoon">Lunchtime</string>
+    <string name="greeting_evening">Late-night cravings</string>
+    <string name="explore_headline">Where are we eating today?</string>
+    <string name="default_location_label">Puerto Vallarta &amp; nearby, Jalisco</string>
+    <string name="search_placeholder">Search restaurant, taco, seafood or area…</string>
+    <string name="section_featured">Featured stop of the day</string>
+    <string name="section_moods">What’s your plan?</string>
+    <string name="section_cuisines">Tour categories</string>
+    <string name="section_zones">Routes by neighborhood</string>
+    <string name="section_recommended">Recommended reviews</string>
+    <string name="results_count_fmt">%1$d stops</string>
+    <string name="results_random_fmt">%1$d of %2$d random picks</string>
+    <string name="action_shuffle">Shuffle</string>
+    <string name="clear_filters">Clear filters</string>
+
+    <!-- Actions & badges -->
+    <string name="action_surprise">Surprise me</string>
+    <string name="action_back">Back</string>
+    <string name="action_share">Share</string>
+    <string name="action_settings">Preferences</string>
+    <string name="action_close">Close</string>
+    <string name="action_save_favorite">Save to favorites</string>
+    <string name="action_remove_favorite">Remove from favorites</string>
+    <string name="action_open_map">View on map</string>
+    <string name="action_call">Call</string>
+    <string name="action_view_details">Read review</string>
+    <string name="action_try_another">Another stop</string>
+    <string name="action_recommend_now">Recommend a stop</string>
+    <string name="action_explore_now">Explore the guide</string>
+    <string name="action_edit_note">Write a note</string>
+    <string name="action_save_note">Save note</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_reset_all">Reset</string>
+    <string name="action_open_blog">Visit Recorrido Culinario Mx blog</string>
+
+    <!-- Status -->
+    <string name="status_open">Open</string>
+    <string name="status_closed">Closed</string>
+    <string name="match_pct_fmt">%1$d%% match</string>
+    <string name="distance_km_fmt">%1$s km</string>
+    <string name="distance_m_fmt">%1$d m</string>
+    <string name="reviews_count_fmt">(%1$d reviews)</string>
+    <string name="zones_progress_fmt">%1$d of %2$d areas visited</string>
+
+    <!-- Filters & Sort -->
+    <string name="filter_all">All</string>
+    <string name="filter_open_now">Open now</string>
+    <string name="filter_terrace">Terrace</string>
+    <string name="filter_vegan">Vegan options</string>
+    <string name="filter_exotic">Exotic ingredients</string>
+    <string name="filter_gluten_free">Gluten-free</string>
+    <string name="sort_label">Sort</string>
+    <string name="sort_recommended">Recommended</string>
+    <string name="sort_rating">Top rated</string>
+    <string name="sort_distance">Nearest</string>
+    <string name="sort_price">Lowest price</string>
+
+    <!-- Matcher -->
+    <string name="matcher_eyebrow">Route picker</string>
+    <string name="matcher_headline">Find your next stop</string>
+    <string name="matcher_subtitle">Choose occasion, budget, and craving to get our curated recommendation.</string>
+    <string name="matcher_step_occasion">1. What’s your plan?</string>
+    <string name="matcher_step_budget">2. What’s your budget?</string>
+    <string name="matcher_step_cuisine">3. What flavors are you craving?</string>
+    <string name="matcher_budget_any">Any</string>
+    <string name="matcher_cuisine_any">Surprise me</string>
+    <string name="matcher_matches_fmt">%1$d stops match your picks</string>
+    <string name="matcher_no_match">Try widening your budget or picking another category.</string>
+    <string name="matcher_result_label">Your recommended stop</string>
+    <string name="matcher_why_title">Why does it fit you?</string>
+
+    <!-- Saved -->
+    <string name="saved_headline">My route</string>
+    <string name="saved_subtitle">Save your hidden gems, places to try, and tasting notes.</string>
+    <string name="saved_tab_favorites">Favorites</string>
+    <string name="saved_tab_want">Want to try</string>
+    <string name="saved_tab_visited">Visited</string>
+    <string name="saved_empty_favorites_title">No favorites yet</string>
+    <string name="saved_empty_favorites_body">Tap the heart on any review to save it here and sharpen your recommendations.</string>
+    <string name="saved_empty_want_title">Your “Want to try” list is empty</string>
+    <string name="saved_empty_want_body">Build your itinerary by bookmarking fondas, markets, or restaurants to visit.</string>
+    <string name="saved_empty_visited_title">No stops logged yet</string>
+    <string name="saved_empty_visited_body">When you visit a place, mark it here to track your progress across every neighborhood.</string>
+    <string name="note_dialog_title">Your tasting note</string>
+    <string name="note_field_label">What dish did you love or want to try?</string>
+    <string name="note_rating_label">Your rating</string>
+    <string name="note_saved_prefix">Your note:</string>
+
+    <!-- Detail -->
+    <string name="detail_why_recommended">Our review</string>
+    <string name="detail_signature_dishes">Must-try dishes</string>
+    <string name="detail_ingredients">Key ingredients</string>
+    <string name="detail_atmosphere">Atmosphere &amp; amenities</string>
+    <string name="detail_practical_info">Practical info</string>
+    <string name="detail_hours_label">Hours</string>
+    <string name="detail_zone_label">Neighborhood</string>
+    <string name="detail_avg_ticket_label">Average spend</string>
+    <string name="detail_address_label">Address</string>
+    <string name="detail_similar_places">More similar stops</string>
+    <string name="detail_list_section">Add to my route</string>
+    <string name="share_message_fmt">Recorrido Culinario Mx pick: %1$s (%2$s · %3$s★) in %4$s. %5$s</string>
+    <string name="no_results_title">No stops found</string>
+    <string name="no_results_body">Adjust your search or clear a filter to keep exploring.</string>
+
+    <!-- Preferences -->
+    <string name="prefs_title">Your preferences</string>
+    <string name="prefs_subtitle">Adjust language, appearance, and recommendation criteria.</string>
+    <string name="prefs_theme_section">Appearance</string>
+    <string name="prefs_theme_system">System</string>
+    <string name="prefs_theme_light">Light</string>
+    <string name="prefs_theme_dark">Dark</string>
+    <string name="prefs_diet_section">Dietary preferences</string>
+    <string name="prefs_budget_section">Usual budget</string>
+    <string name="prefs_budget_all">No limit</string>
+    <string name="prefs_about_section">About the guide</string>
+    <string name="prefs_about_body">Inspired by Recorrido Culinario Mx: a food guide set in Puerto Vallarta and surrounding Jalisco neighborhoods (Zona Romántica, Downtown &amp; Malecón, Versalles, Hotel Zone, Marina Vallarta, El Pitillal, Mismaloya, and Boca de Tomatlán).</string>
+    <string name="prefs_info_footer">Your lists, notes, and preferences are stored locally on your device.</string>
+    <string name="intent_error_map">No maps app found on this device.</string>
+    <string name="intent_error_browser">Couldn’t open the link in your browser.</string>
+
+    <!-- Blog feature -->
+    <string name="blog_eyebrow">Blog feature</string>
+    <string name="blog_challenge_fmt">%1$d of %2$d dishes tried</string>
+    <string name="blog_challenge_title">Tour challenge</string>
+    <string name="blog_how_served">How it’s served</string>
+    <string name="blog_where_to_try">Where to try it: %1$s</string>
+    <string name="blog_mark_tried">Tried it</string>
+    <string name="blog_banner_cta">Read the blog feature</string>
+
+    <!-- Language -->
+    <string name="language_section">Language</string>
+    <string name="language_spanish">Español</string>
+    <string name="language_english">English</string>
+    <string name="language_toggle_cd">Switch language between Spanish and English</string>
+    <string name="language_chip_es">ES</string>
+    <string name="language_chip_en">EN</string>
+
+    <!-- Remaining UI strings -->
+    <string name="detail_cocktails_mezcal">Mezcal &amp; cocktails</string>
+    <string name="detail_personal_rating_fmt">Your rating: %1$d/5 ★</string>
+    <string name="matcher_standout_fmt">%1$s. Standout dish: %2$s.</string>
+    <string name="card_exotic_ingredients_fmt">Ingredients: %1$s</string>
+    <string name="note_stars_cd_fmt">%1$d stars</string>
+    <string name="prefs_budget_eco">$ Budget</string>
+    <string name="prefs_budget_mod">$$ Moderate</string>
+
+    <!-- Categories -->
+    <string name="cat_alta_cocina">Fine dining</string>
+    <string name="cat_antojitos">Street food &amp; tacos</string>
+    <string name="cat_mercados">Markets &amp; fondas</string>
+    <string name="cat_exotica">Exotic flavors</string>
+    <string name="cat_mariscos">Seafood &amp; coast</string>
+    <string name="cat_fusion">Fusion &amp; wine</string>
+    <string name="cat_cafe_pan">Coffee &amp; bakery</string>
+
+    <!-- Occasions -->
+    <string name="occ_antojo">Cravings tour</string>
+    <string name="occ_cita">Date night</string>
+    <string name="occ_amigos">With friends</string>
+    <string name="occ_mercado">Explore a market</string>
+    <string name="occ_exotico">Try something exotic</string>
+    <string name="occ_sobremesa">Coffee &amp; dessert</string>
+
+    <!-- Zones -->
+    <string name="zone_zona_romantica">Zona Romántica</string>
+    <string name="zone_centro_malecon">Downtown &amp; Malecón</string>
+    <string name="zone_versalles">Versalles</string>
+    <string name="zone_zona_hotelera">Hotel Zone</string>
+    <string name="zone_marina_vallarta">Marina Vallarta</string>
+    <string name="zone_el_pitillal">El Pitillal</string>
+    <string name="zone_costa_sur">Mismaloya &amp; Boca</string>
+    <string name="city_pv">Puerto Vallarta, Jal.</string>
+    <string name="city_south_pv">South Vallarta, Jal.</string>
+
+    <!-- Price tiers -->
+    <string name="price_eco_short">Budget</string>
+    <string name="price_mod_short">Moderate</string>
+    <string name="price_esp_short">Special</string>
+    <string name="price_eco_label">Budget ($120–$260 MXN)</string>
+    <string name="price_mod_label">Moderate ($300–$620 MXN)</string>
+    <string name="price_esp_label">Special ($750+ MXN)</string>
+
+    <!-- Tours & Certified Guides -->
+    <string name="tours_banner_cd">Certified tours and guides in Puerto Vallarta</string>
+    <string name="tours_screen_title">Certified tours &amp; guides</string>
+    <string name="tours_intro">Browse our curated list of registered tour operators, culinary walking tours, biologist-led sea excursions, and official government portals to verify guide credentials.</string>
+    <string name="tours_cat_official">Official registry</string>
+    <string name="tours_cat_food">Food tours</string>
+    <string name="tours_cat_sea">Sea &amp; snorkel</string>
+    <string name="tours_cat_eco">Sierra &amp; eco</string>
+    <string name="tours_visit_website">Visit official website</string>
+    <string name="tours_tip_title">Tip before you book</string>
+    <string name="tours_tip_body">Ask to verify your guide’s active SECTUR federal credential. For Marietas Islands, book in advance and budget for the official CONANP conservation wristband.</string>
+</resources>

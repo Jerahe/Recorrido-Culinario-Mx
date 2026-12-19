@@ -3,6 +3,8 @@ package com.example.ui.state
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import com.example.data.local.LanguageStore
+import com.example.data.model.AppLanguage
 import com.example.data.model.CuisineCategory
 import com.example.data.model.CulinaryZone
 import com.example.data.model.DiningOccasion
@@ -21,6 +23,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlin.random.Random
 
 enum class AppTab {
     EXPLORE,
@@ -74,6 +77,7 @@ data class RecorridoUiState(
     val preferences: UserPreferencesState = UserPreferencesState(),
     val allScored: List<ScoredRestaurant> = emptyList(),
     val filteredResults: List<ScoredRestaurant> = emptyList(),
+    val homeRecommendations: List<ScoredRestaurant> = emptyList(),
     val featuredRestaurant: ScoredRestaurant? = null,
     val matcherCandidates: List<ScoredRestaurant> = emptyList(),
     val matcherPick: ScoredRestaurant? = null,
@@ -83,22 +87,27 @@ data class RecorridoUiState(
     val visitedZoneCount: Int = 0,
     val totalZoneCount: Int = CulinaryZone.entries.size,
     val triedBlogDishIds: Set<String> = emptySet(),
+    val language: AppLanguage = AppLanguage.ES,
+    val showTours: Boolean = false,
 )
 
 private data class NavState(
     val currentTab: AppTab = AppTab.EXPLORE,
     val selectedRestaurantId: String? = null,
     val showPreferences: Boolean = false,
+    val showTours: Boolean = false,
     val savedTab: SavedListType = SavedListType.FAVORITE,
 )
 
 class RecorridoViewModel(
     private val repository: RestaurantRepository,
+    private val languageStore: LanguageStore,
 ) : ViewModel() {
 
     private val navState = MutableStateFlow(NavState())
     private val filterState = MutableStateFlow(FilterState())
     private val matcherState = MutableStateFlow(MatcherState())
+    private val homeSeed = MutableStateFlow(Random.nextInt())
 
     private val filterAndMatcher = combine(filterState, matcherState) { f, m -> f to m }
     private val repoData = combine(
@@ -106,20 +115,24 @@ class RecorridoViewModel(
         repository.userPreferences,
         repository.triedBlogDishIds,
     ) { saved, prefs, tried -> Triple(saved, prefs, tried) }
+    private val langAndSeed = combine(languageStore.language, homeSeed) { lang, seed -> lang to seed }
 
     val uiState: StateFlow<RecorridoUiState> = combine(
         navState,
         filterAndMatcher,
         repoData,
-    ) { nav, fm, rd ->
+        langAndSeed,
+    ) { nav, fm, rd, ls ->
         val (filters, matcher) = fm
         val (savedMap, prefs, triedBlogDishes) = rd
+        val (language, seed) = ls
         val allScored = repository.catalog.map { restaurant ->
             repository.scoreRestaurant(
                 restaurant = restaurant,
                 savedMap = savedMap,
                 prefs = prefs,
                 selectedOccasion = filters.selectedOccasion,
+                language = language,
             )
         }
 
@@ -182,6 +195,7 @@ class RecorridoViewModel(
                     savedMap = savedMap,
                     prefs = prefs,
                     selectedOccasion = matcher.occasion,
+                    language = language,
                 )
             }
             .sortedWith(
@@ -207,6 +221,12 @@ class RecorridoViewModel(
 
         val visitedZones = visited.map { it.restaurant.zone }.toSet().size
 
+        val featuredId = featured?.restaurant?.id
+        val homeRecommendations = allScored
+            .filter { it.restaurant.id != featuredId }
+            .shuffled(Random(seed))
+            .take(HOME_SAMPLE_SIZE)
+
         RecorridoUiState(
             currentTab = nav.currentTab,
             selectedRestaurantId = nav.selectedRestaurantId,
@@ -217,6 +237,7 @@ class RecorridoViewModel(
             preferences = prefs,
             allScored = allScored,
             filteredResults = sorted,
+            homeRecommendations = homeRecommendations,
             featuredRestaurant = featured,
             matcherCandidates = matcherCandidates,
             matcherPick = matcherPick,
@@ -225,6 +246,8 @@ class RecorridoViewModel(
             visitedItems = visited,
             visitedZoneCount = visitedZones,
             triedBlogDishIds = triedBlogDishes,
+            language = language,
+            showTours = nav.showTours,
         )
     }.stateIn(
         scope = viewModelScope,
@@ -233,15 +256,23 @@ class RecorridoViewModel(
     )
 
     fun selectTab(tab: AppTab) {
-        navState.update { it.copy(currentTab = tab, selectedRestaurantId = null) }
+        navState.update { it.copy(currentTab = tab, selectedRestaurantId = null, showTours = false) }
     }
 
     fun openRestaurant(restaurantId: String) {
-        navState.update { it.copy(selectedRestaurantId = restaurantId) }
+        navState.update { it.copy(selectedRestaurantId = restaurantId, showTours = false) }
     }
 
     fun closeRestaurant() {
         navState.update { it.copy(selectedRestaurantId = null) }
+    }
+
+    fun openTours() {
+        navState.update { it.copy(showTours = true, selectedRestaurantId = null) }
+    }
+
+    fun closeTours() {
+        navState.update { it.copy(showTours = false) }
     }
 
     fun setPreferencesVisible(visible: Boolean) {
@@ -289,6 +320,10 @@ class RecorridoViewModel(
 
     fun clearFilters() {
         filterState.value = FilterState()
+    }
+
+    fun shuffleHomeRecommendations() {
+        homeSeed.value = Random.nextInt()
     }
 
     fun surpriseMe() {
@@ -421,6 +456,14 @@ class RecorridoViewModel(
         }
     }
 
+    fun setLanguage(language: AppLanguage) {
+        languageStore.setLanguage(language)
+    }
+
+    fun toggleLanguage() {
+        languageStore.toggleLanguage()
+    }
+
     fun similarRestaurantsFor(scored: ScoredRestaurant): List<ScoredRestaurant> {
         return uiState.value.allScored
             .filter { it.restaurant.id != scored.restaurant.id }
@@ -434,10 +477,17 @@ class RecorridoViewModel(
             .take(4)
     }
 
-    class Factory(private val repository: RestaurantRepository) : ViewModelProvider.Factory {
+    class Factory(
+        private val repository: RestaurantRepository,
+        private val languageStore: LanguageStore,
+    ) : ViewModelProvider.Factory {
         @Suppress("UNCHECKED_CAST")
         override fun <T : ViewModel> create(modelClass: Class<T>): T {
-            return RecorridoViewModel(repository) as T
+            return RecorridoViewModel(repository, languageStore) as T
         }
+    }
+
+    companion object {
+        private const val HOME_SAMPLE_SIZE = 3
     }
 }

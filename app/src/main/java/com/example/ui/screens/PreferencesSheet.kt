@@ -47,6 +47,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.example.R
+import com.example.data.model.AppLanguage
 import com.example.data.model.ThemePreference
 import com.example.data.model.UserPreferencesState
 import com.example.ui.theme.MesaTheme
@@ -57,6 +58,8 @@ private const val BLOG_URL = "https://recorridoculinariomx.wordpress.com/"
 @Composable
 fun PreferencesBottomSheet(
     preferences: UserPreferencesState,
+    language: AppLanguage,
+    onSelectLanguage: (AppLanguage) -> Unit,
     onDismiss: () -> Unit,
     onSelectTheme: (ThemePreference) -> Unit,
     onToggleVegan: () -> Unit,
@@ -105,6 +108,36 @@ fun PreferencesBottomSheet(
                     Text(stringResource(R.string.action_reset_all))
                 }
             }
+
+            // Language selector
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(
+                    text = stringResource(R.string.language_section),
+                    style = MaterialTheme.typography.titleMedium,
+                )
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    listOf(
+                        AppLanguage.ES to R.string.language_spanish,
+                        AppLanguage.EN to R.string.language_english,
+                    ).forEach { (lang, labelRes) ->
+                        FilterChip(
+                            selected = language == lang,
+                            onClick = { onSelectLanguage(lang) },
+                            label = { Text(stringResource(labelRes)) },
+                            shape = RoundedCornerShape(50.dp),
+                            colors = FilterChipDefaults.filterChipColors(
+                                selectedContainerColor = MesaTheme.colors.brandBlack,
+                                selectedLabelColor = MesaTheme.colors.brandYellow,
+                            ),
+                            modifier = Modifier.testTag("lang_chip_${lang.name}"),
+                        )
+                    }
+                }
+            }
+
+            HorizontalDivider(color = MesaTheme.colors.hairline)
 
             // Theme selector
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -173,8 +206,8 @@ fun PreferencesBottomSheet(
                 )
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     listOf(
-                        1 to "$ Económico",
-                        2 to "$$ Moderado",
+                        1 to stringResource(R.string.prefs_budget_eco),
+                        2 to stringResource(R.string.prefs_budget_mod),
                         3 to stringResource(R.string.prefs_budget_all),
                     ).forEach { (rank, label) ->
                         FilterChip(

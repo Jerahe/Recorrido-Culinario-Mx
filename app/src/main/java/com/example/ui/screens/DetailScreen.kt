@@ -93,6 +93,8 @@ import com.example.ui.components.MatchBadge
 import com.example.ui.components.OpenStatusPill
 import com.example.ui.components.formatDistance
 import com.example.ui.components.formatRating
+import com.example.ui.i18n.cityRes
+import com.example.ui.i18n.labelRes
 import com.example.ui.theme.MesaTheme
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -118,7 +120,7 @@ fun DetailScreen(
         r.name,
         r.priceTier.symbol,
         formatRating(r.rating),
-        "${r.zone.label}, ${r.zone.city}",
+        "${stringResource(r.zone.labelRes)}, ${stringResource(r.zone.cityRes)}",
         r.subtitle,
     )
 
@@ -254,7 +256,7 @@ fun DetailScreen(
                                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                             ) {
                                 Text(
-                                    text = r.category.label.uppercase(),
+                                    text = stringResource(r.category.labelRes).uppercase(),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = MaterialTheme.colorScheme.primary,
                                     fontWeight = FontWeight.Bold,
@@ -382,7 +384,10 @@ fun DetailScreen(
                                         )
                                         if (entry.personalRating > 0) {
                                             Text(
-                                                text = "Tu calificación: ${entry.personalRating}/5 ★",
+                                                text = stringResource(
+                                                    R.string.detail_personal_rating_fmt,
+                                                    entry.personalRating,
+                                                ),
                                                 style = MaterialTheme.typography.labelSmall,
                                                 color = MaterialTheme.colorScheme.primary,
                                             )
@@ -469,12 +474,12 @@ fun DetailScreen(
                                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                                 verticalArrangement = Arrangement.spacedBy(8.dp),
                             ) {
-                                FeatureTag(Icons.Rounded.RestaurantMenu, r.category.label)
+                                FeatureTag(Icons.Rounded.RestaurantMenu, stringResource(r.category.labelRes))
                                 if (r.hasTerrace) FeatureTag(Icons.Rounded.Deck, stringResource(R.string.filter_terrace))
                                 if (r.hasVeganOptions) FeatureTag(Icons.Rounded.Eco, stringResource(R.string.filter_vegan))
                                 if (r.hasGlutenFreeOptions) FeatureTag(Icons.Rounded.Verified, stringResource(R.string.filter_gluten_free))
                                 if (r.isExotic) FeatureTag(Icons.Rounded.LocalFireDepartment, stringResource(R.string.filter_exotic))
-                                if (r.hasCocktailsOrMezcal) FeatureTag(Icons.Rounded.LocalBar, "Mezcal y coctelería")
+                                if (r.hasCocktailsOrMezcal) FeatureTag(Icons.Rounded.LocalBar, stringResource(R.string.detail_cocktails_mezcal))
                             }
                         }
 
@@ -506,13 +511,13 @@ fun DetailScreen(
                                 InfoRow(
                                     icon = Icons.Rounded.LocationOn,
                                     label = stringResource(R.string.detail_zone_label),
-                                    value = "${r.zone.label}, ${r.zone.city} · ${formatDistance(r.distanceMeters)}",
+                                    value = "${stringResource(r.zone.labelRes)}, ${stringResource(r.zone.cityRes)} · ${formatDistance(r.distanceMeters)}",
                                 )
                                 HorizontalDivider(color = MesaTheme.colors.hairline)
                                 InfoRow(
                                     icon = Icons.Rounded.Payments,
                                     label = stringResource(R.string.detail_avg_ticket_label),
-                                    value = "${r.avgTicketMxn} (${r.priceTier.label})",
+                                    value = "${r.avgTicketMxn} (${stringResource(r.priceTier.labelRes)})",
                                 )
                                 HorizontalDivider(color = MesaTheme.colors.hairline)
                                 InfoRow(
@@ -771,7 +776,7 @@ private fun SimilarPlaceCard(
                 )
                 Spacer(modifier = Modifier.height(2.dp))
                 Text(
-                    text = "${r.zone.label} · ${r.priceTier.symbol} · ${formatRating(r.rating)}★",
+                    text = "${stringResource(r.zone.labelRes)} · ${r.priceTier.symbol} · ${formatRating(r.rating)}★",
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,

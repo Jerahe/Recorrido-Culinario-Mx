@@ -22,12 +22,13 @@ enum class DiningOccasion(val label: String) {
 }
 
 enum class CulinaryZone(val label: String, val city: String) {
-    ROMA_CONDESA("Roma - Condesa", "CDMX"),
-    CENTRO_HISTORICO("Centro Histórico", "CDMX"),
-    COYOACAN("Coyoacán", "CDMX"),
-    POLANCO("Polanco", "CDMX"),
-    OAXACA("Oaxaca", "Oaxaca"),
-    SAN_MIGUEL("San Miguel", "Guanajuato"),
+    ZONA_ROMANTICA("Zona Romántica", "Puerto Vallarta, Jal."),
+    CENTRO_MALECON("Centro y Malecón", "Puerto Vallarta, Jal."),
+    VERSALLES("Versalles", "Puerto Vallarta, Jal."),
+    ZONA_HOTELERA("Zona Hotelera", "Puerto Vallarta, Jal."),
+    MARINA_VALLARTA("Marina Vallarta", "Puerto Vallarta, Jal."),
+    EL_PITILLAL("El Pitillal", "Puerto Vallarta, Jal."),
+    COSTA_SUR("Mismaloya y Boca", "Sur de Vallarta, Jal."),
 }
 
 enum class PriceTier(val symbol: String, val label: String, val rank: Int) {
@@ -54,6 +55,11 @@ enum class ThemePreference {
     SYSTEM,
     LIGHT,
     DARK,
+}
+
+enum class AppLanguage(val code: String, val badgeLabel: String) {
+    ES("es", "ES"),
+    EN("en", "EN"),
 }
 
 data class SignatureDish(

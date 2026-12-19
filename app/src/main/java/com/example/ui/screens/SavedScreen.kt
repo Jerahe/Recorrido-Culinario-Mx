@@ -399,7 +399,7 @@ fun PersonalNoteDialog(
                         IconButton(onClick = { rating = value }) {
                             Icon(
                                 imageVector = if (value <= rating) Icons.Filled.Star else Icons.Outlined.StarOutline,
-                                contentDescription = "$value estrellas",
+                                contentDescription = stringResource(R.string.note_stars_cd_fmt, value),
                                 tint = MesaTheme.colors.starColor,
                                 modifier = Modifier.size(28.dp),
                             )

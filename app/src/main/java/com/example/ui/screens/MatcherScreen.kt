@@ -51,6 +51,8 @@ import com.example.data.model.DiningOccasion
 import com.example.data.model.PriceTier
 import com.example.data.model.ScoredRestaurant
 import com.example.ui.components.HeroRestaurantCard
+import com.example.ui.i18n.labelRes
+import com.example.ui.i18n.shortLabelRes
 import com.example.ui.state.RecorridoUiState
 import com.example.ui.theme.MesaTheme
 
@@ -123,7 +125,7 @@ fun MatcherScreen(
                             FilterChip(
                                 selected = selected,
                                 onClick = { onSelectOccasion(occasion) },
-                                label = { Text(occasion.label) },
+                                label = { Text(stringResource(occasion.labelRes)) },
                                 shape = RoundedCornerShape(50.dp),
                                 colors = FilterChipDefaults.filterChipColors(
                                     selectedContainerColor = MaterialTheme.colorScheme.primary,
@@ -154,7 +156,7 @@ fun MatcherScreen(
                             FilterChip(
                                 selected = selected,
                                 onClick = { onSelectBudget(tier) },
-                                label = { Text("${tier.symbol} ${tier.label.substringBefore(" ")}") },
+                                label = { Text("${tier.symbol} ${stringResource(tier.shortLabelRes)}") },
                                 shape = RoundedCornerShape(50.dp),
                                 colors = FilterChipDefaults.filterChipColors(
                                     selectedContainerColor = MaterialTheme.colorScheme.secondary,
@@ -185,7 +187,7 @@ fun MatcherScreen(
                             FilterChip(
                                 selected = selected,
                                 onClick = { onSelectCategory(category) },
-                                label = { Text(category.label) },
+                                label = { Text(stringResource(category.labelRes)) },
                                 shape = RoundedCornerShape(50.dp),
                                 colors = FilterChipDefaults.filterChipColors(
                                     selectedContainerColor = MaterialTheme.colorScheme.tertiary,
@@ -293,7 +295,11 @@ fun MatcherScreen(
                                     )
                                     Spacer(modifier = Modifier.height(4.dp))
                                     Text(
-                                        text = "${pick.matchReason}. Destaca por: ${pick.restaurant.signatureDishes.first().name}.",
+                                        text = stringResource(
+                                            R.string.matcher_standout_fmt,
+                                            pick.matchReason,
+                                            pick.restaurant.signatureDishes.first().name,
+                                        ),
                                         style = MaterialTheme.typography.bodyMedium,
                                         color = MaterialTheme.colorScheme.onSurface,
                                     )

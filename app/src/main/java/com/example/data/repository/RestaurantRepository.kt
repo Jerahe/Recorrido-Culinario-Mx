@@ -5,6 +5,9 @@ import com.example.data.local.RecorridoDao
 import com.example.data.local.SavedRestaurantEntity
 import com.example.data.local.TriedBlogDishEntity
 import com.example.data.local.UserPrefsEntity
+import com.example.data.model.AppLanguage
+import com.example.data.model.CuisineCategory
+import com.example.data.model.CulinaryZone
 import com.example.data.model.DiningOccasion
 import com.example.data.model.Restaurant
 import com.example.data.model.SavedEntry
@@ -117,8 +120,10 @@ class RestaurantRepository(private val dao: RecorridoDao) {
         savedMap: Map<String, SavedEntry>,
         prefs: UserPreferencesState,
         selectedOccasion: DiningOccasion? = null,
+        language: AppLanguage = AppLanguage.ES,
     ): ScoredRestaurant {
         val savedEntry = savedMap[restaurant.id] ?: SavedEntry(restaurant.id)
+        val en = language == AppLanguage.EN
 
         // Start from restaurant quality
         var score = ((restaurant.rating - 4.0) * 38.0).toInt() + 48
@@ -132,23 +137,24 @@ class RestaurantRepository(private val dao: RecorridoDao) {
 
         if (restaurant.category in likedCategories) {
             score += 9
-            reasons += "Afinidad con tus favoritos"
+            reasons += if (en) "Matches your favorites" else "Afinidad con tus favoritos"
         }
         if (selectedOccasion != null && selectedOccasion in restaurant.occasions) {
             score += 12
-            reasons += "Ideal para ${selectedOccasion.label.lowercase()}"
+            val occLabel = if (en) englishOccasion(selectedOccasion) else selectedOccasion.label.lowercase()
+            reasons += if (en) "Great for $occLabel" else "Ideal para $occLabel"
         }
         if (prefs.preferVegan && restaurant.hasVeganOptions) {
             score += 8
-            reasons += "Opciones veganas"
+            reasons += if (en) "Vegan options" else "Opciones veganas"
         }
         if (prefs.preferGlutenFree && restaurant.hasGlutenFreeOptions) {
             score += 6
-            reasons += "Sin gluten"
+            reasons += if (en) "Gluten-free" else "Sin gluten"
         }
         if (prefs.preferExotic && restaurant.isExotic) {
             score += 10
-            reasons += "Ingredientes tradicionales exóticos"
+            reasons += if (en) "Exotic traditional ingredients" else "Ingredientes tradicionales exóticos"
         }
         if (restaurant.priceTier.rank <= prefs.defaultMaxPriceRank) {
             score += 5
@@ -160,14 +166,16 @@ class RestaurantRepository(private val dao: RecorridoDao) {
         }
         if (restaurant.distanceMeters < 1000) {
             score += 4
-            reasons += "Muy cerca de tu zona"
+            reasons += if (en) "Very close to you" else "Muy cerca de tu zona"
         }
 
         val clamped = score.coerceIn(72, 99)
         val reason = if (reasons.isNotEmpty()) {
             reasons.take(2).joinToString(" · ")
         } else {
-            "${restaurant.category.label} · ${restaurant.priceTier.symbol} · ${restaurant.zone.label}"
+            val cat = if (en) englishCategory(restaurant.category) else restaurant.category.label
+            val zone = if (en) englishZone(restaurant.zone) else restaurant.zone.label
+            "$cat · ${restaurant.priceTier.symbol} · $zone"
         }
 
         return ScoredRestaurant(
@@ -176,5 +184,34 @@ class RestaurantRepository(private val dao: RecorridoDao) {
             savedEntry = savedEntry,
             matchReason = reason,
         )
+    }
+
+    private fun englishOccasion(occasion: DiningOccasion): String = when (occasion) {
+        DiningOccasion.ANTOJO -> "cravings tour"
+        DiningOccasion.CITA -> "date night"
+        DiningOccasion.AMIGOS -> "hanging out with friends"
+        DiningOccasion.MERCADO -> "exploring a market"
+        DiningOccasion.EXOTICO -> "trying something exotic"
+        DiningOccasion.SOBREMESA -> "coffee & dessert"
+    }
+
+    private fun englishCategory(category: CuisineCategory): String = when (category) {
+        CuisineCategory.ALTA_COCINA -> "Fine dining"
+        CuisineCategory.ANTOJITOS -> "Street food & tacos"
+        CuisineCategory.MERCADOS -> "Markets & fondas"
+        CuisineCategory.EXOTICA -> "Exotic flavors"
+        CuisineCategory.MARISCOS -> "Seafood & coast"
+        CuisineCategory.FUSION -> "Fusion & wine"
+        CuisineCategory.CAFE_PAN -> "Coffee & bakery"
+    }
+
+    private fun englishZone(zone: CulinaryZone): String = when (zone) {
+        CulinaryZone.ZONA_ROMANTICA -> "Zona Romántica"
+        CulinaryZone.CENTRO_MALECON -> "Downtown & Malecón"
+        CulinaryZone.VERSALLES -> "Versalles"
+        CulinaryZone.ZONA_HOTELERA -> "Hotel Zone"
+        CulinaryZone.MARINA_VALLARTA -> "Marina Vallarta"
+        CulinaryZone.EL_PITILLAL -> "El Pitillal"
+        CulinaryZone.COSTA_SUR -> "Mismaloya & Boca"
     }
 }

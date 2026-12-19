@@ -51,6 +51,7 @@ import com.example.ui.screens.ExploreScreen
 import com.example.ui.screens.MatcherScreen
 import com.example.ui.screens.PreferencesBottomSheet
 import com.example.ui.screens.SavedScreen
+import com.example.ui.screens.ToursScreen
 import com.example.ui.state.AppTab
 import com.example.ui.state.RecorridoUiState
 import com.example.ui.state.RecorridoViewModel
@@ -101,41 +102,55 @@ fun RecorridoApp(viewModel: RecorridoViewModel) {
         uiState.allScored.firstOrNull { it.restaurant.id == id }
     }
 
+    val rootDestination = when {
+        selectedRestaurant != null -> "detail_${selectedRestaurant.restaurant.id}"
+        uiState.showTours -> "tours"
+        else -> "main"
+    }
+
     AnimatedContent(
-        targetState = selectedRestaurant,
+        targetState = rootDestination,
         transitionSpec = {
-            if (targetState != null) {
+            if (targetState != "main") {
                 (slideInHorizontally { it / 3 } + fadeIn()) togetherWith fadeOut()
             } else {
                 fadeIn() togetherWith (slideOutHorizontally { it / 3 } + fadeOut())
             }
         },
         label = "root_screen_transition",
-    ) { detailScored ->
-        if (detailScored != null) {
-            DetailScreen(
-                scored = detailScored,
-                similar = viewModel.similarRestaurantsFor(detailScored),
-                onBack = viewModel::closeRestaurant,
-                onSetListType = { listType ->
-                    viewModel.setListType(detailScored.restaurant.id, detailScored.savedEntry, listType)
-                },
-                onSaveNote = { rating, note ->
-                    viewModel.savePersonalNote(detailScored.restaurant.id, detailScored.savedEntry, rating, note)
-                },
-                onOpenRestaurant = viewModel::openRestaurant,
-            )
-        } else {
-            AdaptiveMainShell(
-                uiState = uiState,
-                viewModel = viewModel,
-            )
+    ) { dest ->
+        when {
+            dest == "tours" -> {
+                ToursScreen(onBack = viewModel::closeTours)
+            }
+            dest.startsWith("detail_") && selectedRestaurant != null -> {
+                DetailScreen(
+                    scored = selectedRestaurant,
+                    similar = viewModel.similarRestaurantsFor(selectedRestaurant),
+                    onBack = viewModel::closeRestaurant,
+                    onSetListType = { listType ->
+                        viewModel.setListType(selectedRestaurant.restaurant.id, selectedRestaurant.savedEntry, listType)
+                    },
+                    onSaveNote = { rating, note ->
+                        viewModel.savePersonalNote(selectedRestaurant.restaurant.id, selectedRestaurant.savedEntry, rating, note)
+                    },
+                    onOpenRestaurant = viewModel::openRestaurant,
+                )
+            }
+            else -> {
+                AdaptiveMainShell(
+                    uiState = uiState,
+                    viewModel = viewModel,
+                )
+            }
         }
     }
 
     if (uiState.showPreferences) {
         PreferencesBottomSheet(
             preferences = uiState.preferences,
+            language = uiState.language,
+            onSelectLanguage = viewModel::setLanguage,
             onDismiss = { viewModel.setPreferencesVisible(false) },
             onSelectTheme = viewModel::updateTheme,
             onToggleVegan = viewModel::togglePrefVegan,
@@ -290,6 +305,9 @@ private fun TabContent(
                 onClearFilters = viewModel::clearFilters,
                 onSurpriseMe = viewModel::surpriseMe,
                 onOpenPreferences = { viewModel.setPreferencesVisible(true) },
+                onToggleLanguage = viewModel::toggleLanguage,
+                onOpenTours = viewModel::openTours,
+                onShuffleRecommendations = viewModel::shuffleHomeRecommendations,
                 onOpenRestaurant = viewModel::openRestaurant,
                 onToggleFavorite = viewModel::toggleFavorite,
                 onOpenBlog = { viewModel.selectTab(AppTab.BLOG) },
