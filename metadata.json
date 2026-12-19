@@ -1,0 +1,6 @@
+{
+  "name": "Recorrido Culinario Mx",
+  "description": "Guía de restaurantes, mercados y antojitos mexicanos inspirada en Recorrido Culinario Mx.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

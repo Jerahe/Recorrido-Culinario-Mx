@@ -1,0 +1,138 @@
+<resources>
+    <string name="app_name">Recorrido Culinario Mx</string>
+    <string name="brand_full_name">Recorrido Culinario Mx</string>
+
+    <!-- Navigation -->
+    <string name="nav_explore">Inicio</string>
+    <string name="nav_matcher">Elegir</string>
+    <string name="nav_blog">Blog</string>
+    <string name="nav_saved">Mi Ruta</string>
+
+    <!-- Greetings & headers -->
+    <string name="greeting_morning">Buenos días · Desayunos</string>
+    <string name="greeting_afternoon">Hora de comida</string>
+    <string name="greeting_evening">Antojo nocturno</string>
+    <string name="explore_headline">¿Nos acompañan?</string>
+    <string name="search_placeholder">Buscar lugar, platillo, barrio o ingrediente…</string>
+    <string name="section_featured">Parada destacada del día</string>
+    <string name="section_moods">¿Cuál es tu plan?</string>
+    <string name="section_cuisines">Categorías del recorrido</string>
+    <string name="section_zones">Rutas por zona</string>
+    <string name="section_recommended">Reseñas recomendadas</string>
+    <string name="results_count_fmt">%1$d paradas</string>
+    <string name="clear_filters">Limpiar filtros</string>
+
+    <!-- Actions & badges -->
+    <string name="action_surprise">Sorpréndeme</string>
+    <string name="action_back">Volver</string>
+    <string name="action_share">Compartir</string>
+    <string name="action_settings">Preferencias</string>
+    <string name="action_close">Cerrar</string>
+    <string name="action_save_favorite">Guardar en favoritos</string>
+    <string name="action_remove_favorite">Quitar de favoritos</string>
+    <string name="action_open_map">Ver ubicación</string>
+    <string name="action_call">Llamar</string>
+    <string name="action_view_details">Leer reseña</string>
+    <string name="action_try_another">Otra parada</string>
+    <string name="action_recommend_now">Recomendar parada</string>
+    <string name="action_explore_now">Explorar el recorrido</string>
+    <string name="action_edit_note">Escribir nota</string>
+    <string name="action_save_note">Guardar nota</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_reset_all">Restablecer</string>
+    <string name="action_open_blog">Visitar blog Recorrido Culinario Mx</string>
+
+    <!-- Status -->
+    <string name="status_open">Abierto</string>
+    <string name="status_closed">Cerrado</string>
+    <string name="match_pct_fmt">%1$d%% afinidad</string>
+    <string name="distance_km_fmt">%1$s km</string>
+    <string name="distance_m_fmt">%1$d m</string>
+    <string name="reviews_count_fmt">(%1$d reseñas)</string>
+    <string name="zones_progress_fmt">%1$d de %2$d zonas visitadas</string>
+
+    <!-- Filters & Sort -->
+    <string name="filter_all">Todas</string>
+    <string name="filter_open_now">Abierto ahora</string>
+    <string name="filter_terrace">Terraza</string>
+    <string name="filter_vegan">Opciones veganas</string>
+    <string name="filter_exotic">Ingredientes exóticos</string>
+    <string name="filter_gluten_free">Sin gluten</string>
+    <string name="sort_label">Ordenar</string>
+    <string name="sort_recommended">Recomendados</string>
+    <string name="sort_rating">Mejor calificación</string>
+    <string name="sort_distance">Más cercanos</string>
+    <string name="sort_price">Menor precio</string>
+
+    <!-- Matcher -->
+    <string name="matcher_eyebrow">Decisor de ruta</string>
+    <string name="matcher_headline">Encuentra tu próxima parada</string>
+    <string name="matcher_subtitle">Elige ocasión, presupuesto y antojo para recibir nuestra recomendación curada.</string>
+    <string name="matcher_step_occasion">1. ¿Cuál es tu plan?</string>
+    <string name="matcher_step_budget">2. ¿Cuál es tu presupuesto?</string>
+    <string name="matcher_step_cuisine">3. ¿Qué sabores buscas?</string>
+    <string name="matcher_budget_any">Cualquiera</string>
+    <string name="matcher_cuisine_any">Sorpréndeme</string>
+    <string name="matcher_matches_fmt">%1$d paradas coinciden contigo</string>
+    <string name="matcher_no_match">Prueba ampliar tu presupuesto o elegir otra categoría.</string>
+    <string name="matcher_result_label">Tu parada recomendada</string>
+    <string name="matcher_why_title">¿Por qué encaja contigo?</string>
+
+    <!-- Saved -->
+    <string name="saved_headline">Mi recorrido</string>
+    <string name="saved_subtitle">Guarda tus joyas ocultas, lugares pendientes y notas de sabor.</string>
+    <string name="saved_tab_favorites">Favoritos</string>
+    <string name="saved_tab_want">Por probar</string>
+    <string name="saved_tab_visited">Visitados</string>
+    <string name="saved_empty_favorites_title">Aún no tienes favoritos</string>
+    <string name="saved_empty_favorites_body">Pulsa el corazón en cualquier reseña para guardarla aquí y afinar tus recomendaciones.</string>
+    <string name="saved_empty_want_title">Tu lista «Por probar» está vacía</string>
+    <string name="saved_empty_want_body">Arma tu itinerario marcando fondas, mercados o restaurantes que quieras visitar.</string>
+    <string name="saved_empty_visited_title">Aún no registras paradas</string>
+    <string name="saved_empty_visited_body">Cuando visites un lugar, márcalo aquí para seguir tu progreso por cada zona gastronómica.</string>
+    <string name="note_dialog_title">Tu nota de cata</string>
+    <string name="note_field_label">¿Qué platillo te encantó o quieres probar?</string>
+    <string name="note_rating_label">Tu calificación</string>
+    <string name="note_saved_prefix">Tu nota:</string>
+
+    <!-- Detail -->
+    <string name="detail_why_recommended">Nuestra reseña</string>
+    <string name="detail_signature_dishes">Platillos imperdibles</string>
+    <string name="detail_ingredients">Ingredientes protagonistas</string>
+    <string name="detail_atmosphere">Ambiente y servicios</string>
+    <string name="detail_practical_info">Información práctica</string>
+    <string name="detail_hours_label">Horario</string>
+    <string name="detail_zone_label">Zona gastronómica</string>
+    <string name="detail_avg_ticket_label">Consumo promedio</string>
+    <string name="detail_address_label">Referencia</string>
+    <string name="detail_similar_places">Más paradas similares</string>
+    <string name="detail_list_section">Agregar a mi ruta</string>
+    <string name="share_message_fmt">Recomendación de Recorrido Culinario Mx: %1$s (%2$s · %3$s★) en %4$s. %5$s</string>
+    <string name="no_results_title">No encontramos paradas</string>
+    <string name="no_results_body">Ajusta tu búsqueda o quita algún filtro para seguir explorando.</string>
+
+    <!-- Preferences -->
+    <string name="prefs_title">Tus preferencias</string>
+    <string name="prefs_subtitle">Ajusta el estilo visual y los criterios de recomendación.</string>
+    <string name="prefs_theme_section">Apariencia</string>
+    <string name="prefs_theme_system">Sistema</string>
+    <string name="prefs_theme_light">Claro</string>
+    <string name="prefs_theme_dark">Oscuro</string>
+    <string name="prefs_diet_section">Preferencias alimentarias</string>
+    <string name="prefs_budget_section">Presupuesto habitual</string>
+    <string name="prefs_budget_all">Sin límite</string>
+    <string name="prefs_about_section">Acerca de la guía</string>
+    <string name="prefs_about_body">Inspirada en Recorrido Culinario Mx: celebrando la riqueza gastronómica de México, desde antojitos de mercado e ingredientes endémicos hasta alta cocina de autor.</string>
+    <string name="prefs_info_footer">Tus listas, notas y preferencias se guardan localmente en tu dispositivo.</string>
+    <string name="intent_error_map">No se encontró una app de mapas instalada.</string>
+    <string name="intent_error_browser">No se pudo abrir el enlace en el navegador.</string>
+
+    <!-- Blog feature -->
+    <string name="blog_eyebrow">Especial del blog</string>
+    <string name="blog_challenge_fmt">%1$d de %2$d platillos probados</string>
+    <string name="blog_challenge_title">Reto del recorrido</string>
+    <string name="blog_how_served">Cómo se sirve</string>
+    <string name="blog_where_to_try">Dónde probarlo: %1$s</string>
+    <string name="blog_mark_tried">Ya lo probé</string>
+    <string name="blog_banner_cta">Leer el especial del blog</string>
+</resources>
