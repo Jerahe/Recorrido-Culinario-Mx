@@ -1,8 +1,8 @@
 package com.example.ui.screens
 
 import android.content.Intent
-import android.net.Uri
 import android.widget.Toast
+import androidx.core.net.toUri
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -69,6 +69,7 @@ fun BlogScreen(
 ) {
     val context = LocalContext.current
     val language = LocalAppLanguage.current
+    val browserErrorMsg = stringResource(R.string.intent_error_browser)
     val dishes = BlogContent.dishes(language)
     val triedCount = dishes.count { it.id in triedDishIds }
     val progress = if (dishes.isNotEmpty()) triedCount.toFloat() / dishes.size.toFloat() else 0f
@@ -118,12 +119,12 @@ fun BlogScreen(
                         onClick = {
                             try {
                                 context.startActivity(
-                                    Intent(Intent.ACTION_VIEW, Uri.parse(BlogContent.BLOG_URL)),
+                                    Intent(Intent.ACTION_VIEW, BlogContent.BLOG_URL.toUri()),
                                 )
                             } catch (_: Exception) {
                                 Toast.makeText(
                                     context,
-                                    context.getString(R.string.intent_error_browser),
+                                    browserErrorMsg,
                                     Toast.LENGTH_SHORT,
                                 ).show()
                             }

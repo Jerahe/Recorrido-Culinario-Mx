@@ -1,8 +1,8 @@
 package com.example.ui.screens
 
 import android.content.Intent
-import android.net.Uri
 import android.widget.Toast
+import androidx.core.net.toUri
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -70,6 +70,7 @@ fun PreferencesBottomSheet(
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val context = LocalContext.current
+    val browserErrorMsg = stringResource(R.string.intent_error_browser)
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -259,11 +260,11 @@ fun PreferencesBottomSheet(
                     OutlinedButton(
                         onClick = {
                             try {
-                                context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(BLOG_URL)))
+                                context.startActivity(Intent(Intent.ACTION_VIEW, BLOG_URL.toUri()))
                             } catch (_: Exception) {
                                 Toast.makeText(
                                     context,
-                                    context.getString(R.string.intent_error_browser),
+                                    browserErrorMsg,
                                     Toast.LENGTH_SHORT,
                                 ).show()
                             }

@@ -14,7 +14,7 @@ import com.example.data.model.SignatureDish
  */
 object PizzeriasCatalog {
 
-    private val imgItaliana = R.drawable.img_cuisine_italiana_1797637850653
+    private val imgItaliana = R.drawable.img_food_pizza
     private val imgBrasa = R.drawable.img_cuisine_brasa_1797637850997
 
     private fun pizzaPlace(

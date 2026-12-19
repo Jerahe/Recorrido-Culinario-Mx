@@ -14,8 +14,8 @@ import com.example.data.model.SignatureDish
  */
 object MercadosCatalog {
 
-    private val imgMexicana = R.drawable.img_cuisine_mexicana_1797637851798
-    private val imgMariscos = R.drawable.img_cuisine_japonesa_1797637851232
+    private val imgMexicana = R.drawable.img_food_mercados
+    private val imgMariscos = R.drawable.img_food_mariscos
 
     private fun marketPlace(
         id: String,

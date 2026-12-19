@@ -12,8 +12,10 @@ object RestaurantCatalog {
 
     private val imgBrasa = R.drawable.img_cuisine_brasa_1797637850997
     private val imgItaliana = R.drawable.img_cuisine_italiana_1797637850653
-    private val imgJaponesa = R.drawable.img_cuisine_japonesa_1797637851232
     private val imgMexicana = R.drawable.img_cuisine_mexicana_1797637851798
+    private val imgMariscos = R.drawable.img_food_mariscos
+    private val imgDesayuno = R.drawable.img_food_desayuno
+    private val imgMercados = R.drawable.img_food_mercados
 
     val all: List<Restaurant> = listOf(
         // === ZONA ROMÁNTICA ===
@@ -90,7 +92,7 @@ object RestaurantCatalog {
             distanceMeters = 450,
             isOpenNow = true,
             hoursLabel = "08:30 – 23:00",
-            imageRes = imgJaponesa,
+            imageRes = imgMariscos,
             occasions = listOf(DiningOccasion.CITA, DiningOccasion.AMIGOS, DiningOccasion.SOBREMESA),
             keyIngredients = listOf("Mariscos de bahía", "Mango tropical", "Coco fresco", "Coctelería frente al mar"),
             editorialReview = "Todo un ícono vallartense con mesas directamente sobre la arena de Playa Los Muertos. Ideal para comer o cenar bajo las luces del atardecer con los pies en la playa.",
@@ -144,7 +146,7 @@ object RestaurantCatalog {
             distanceMeters = 480,
             isOpenNow = true,
             hoursLabel = "10:00 – 21:00",
-            imageRes = imgMexicana,
+            imageRes = imgMariscos,
             occasions = listOf(DiningOccasion.ANTOJO, DiningOccasion.MERCADO, DiningOccasion.AMIGOS),
             keyIngredients = listOf("Pescado capeado", "Camarón fresco", "Repollo crujiente", "Salsas picantes"),
             editorialReview = "Lo que inició como un puesto sencillo se volvió referente entre los locales. Sin pretensiones y con sabor honesto, es el sitio ideal para recargar energía con tacos de mariscos frescos.",
@@ -169,7 +171,7 @@ object RestaurantCatalog {
             distanceMeters = 560,
             isOpenNow = true,
             hoursLabel = "12:00 – 21:00",
-            imageRes = imgJaponesa,
+            imageRes = imgMariscos,
             occasions = listOf(DiningOccasion.AMIGOS, DiningOccasion.ANTOJO, DiningOccasion.CITA),
             keyIngredients = listOf("Ceviche de coco", "Aguachile", "Mango", "Opciones veganas"),
             editorialReview = "Colorido, fresco y creativo: Lamara destaca por sus tostadas con combinaciones inesperadas de sabores tropicales y asiáticos, además de contar con excelentes opciones vegetarianas y veganas.",
@@ -253,7 +255,7 @@ object RestaurantCatalog {
             distanceMeters = 1250,
             isOpenNow = true,
             hoursLabel = "12:00 – 22:30",
-            imageRes = imgJaponesa,
+            imageRes = imgMariscos,
             occasions = listOf(DiningOccasion.AMIGOS, DiningOccasion.ANTOJO, DiningOccasion.SOBREMESA),
             keyIngredients = listOf("Aguachile", "Tacos de camarón", "Raicilla", "Playa Camarones"),
             editorialReview = "Ambiente relajado, buena música y vistas directas al atardecer sobre Playa Camarones. Su propuesta de ceviches, aguachiles y cocteles con raicilla lo vuelve un favorito de tarde.",
@@ -281,7 +283,7 @@ object RestaurantCatalog {
             distanceMeters = 940,
             isOpenNow = true,
             hoursLabel = "13:00 – 23:00",
-            imageRes = imgJaponesa,
+            imageRes = imgMariscos,
             occasions = listOf(DiningOccasion.AMIGOS, DiningOccasion.CITA),
             keyIngredients = listOf("Ostiones frescos", "Pesca del día", "Parrilla", "Vista al Malecón"),
             editorialReview = "Un espacio moderno y vibrante frente al mar. Ideal para probar ostiones frescos, crudos bien trabajados y platillos a las brasas mientras recorres el Malecón.",
@@ -394,7 +396,7 @@ object RestaurantCatalog {
             distanceMeters = 2800,
             isOpenNow = true,
             hoursLabel = "12:00 – 21:00",
-            imageRes = imgJaponesa,
+            imageRes = imgMariscos,
             occasions = listOf(DiningOccasion.AMIGOS, DiningOccasion.ANTOJO),
             keyIngredients = listOf("Tiraditos", "Mariscos frescos", "Tostadas", "Salsas cítricas"),
             editorialReview = "Un favorito entre quienes exploran la escena gastronómica local de Versalles. Destaca por sus presentaciones limpias, frescura marina y combinaciones atrevidas.",
@@ -420,7 +422,7 @@ object RestaurantCatalog {
             distanceMeters = 2750,
             isOpenNow = true,
             hoursLabel = "12:00 – 20:30",
-            imageRes = imgJaponesa,
+            imageRes = imgMariscos,
             occasions = listOf(DiningOccasion.ANTOJO, DiningOccasion.AMIGOS, DiningOccasion.MERCADO),
             keyIngredients = listOf("Atún fresco", "Montaditos", "Ceviches", "Ambiente relajado"),
             editorialReview = "Muy recomendado por residentes y visitantes frecuentes que buscan mariscos frescos fuera del bullicio turístico, con un servicio cercano y gran relación calidad-precio.",
@@ -503,7 +505,7 @@ object RestaurantCatalog {
             distanceMeters = 6100,
             isOpenNow = true,
             hoursLabel = "11:00 – 20:00",
-            imageRes = imgJaponesa,
+            imageRes = imgMariscos,
             occasions = listOf(DiningOccasion.AMIGOS, DiningOccasion.ANTOJO, DiningOccasion.MERCADO),
             keyIngredients = listOf("8 tostadas", "Aguachile", "Pulpo", "Camarón cocido"),
             editorialReview = "Opción relajada y sumamente popular tanto entre residentes como turistas. Ideal para comer tostadas bien servidas, ceviches frescos y bebidas frías junto al paseo.",
@@ -530,7 +532,7 @@ object RestaurantCatalog {
             distanceMeters = 6050,
             isOpenNow = true,
             hoursLabel = "07:30 – 14:30",
-            imageRes = imgMexicana,
+            imageRes = imgDesayuno,
             occasions = listOf(DiningOccasion.SOBREMESA, DiningOccasion.ANTOJO, DiningOccasion.MERCADO),
             keyIngredients = listOf("Chilaquiles", "Huevos al gusto", "Café de olla", "Salsa casera"),
             editorialReview = "Muy valorado por su ambiente cálido, porciones generosas y auténtico sazón mexicano para comenzar el día antes de pasear por la bahía.",
@@ -559,7 +561,7 @@ object RestaurantCatalog {
             distanceMeters = 5800,
             isOpenNow = true,
             hoursLabel = "18:00 – 23:00",
-            imageRes = imgMexicana,
+            imageRes = imgMercados,
             occasions = listOf(DiningOccasion.MERCADO, DiningOccasion.ANTOJO, DiningOccasion.AMIGOS),
             keyIngredients = listOf("Pozole tradicional", "Sopes hechos a mano", "Enchiladas", "Tostadas"),
             editorialReview = "El Pitillal es el corazón tradicional de Vallarta. En sus cenadurías nocturnas se saborea la verdadera cocina familiar jalisciense: pozole calientito, sopes dorados y precios justos.",
@@ -616,7 +618,7 @@ object RestaurantCatalog {
             distanceMeters = 16200,
             isOpenNow = true,
             hoursLabel = "11:00 – 17:30",
-            imageRes = imgJaponesa,
+            imageRes = imgMariscos,
             occasions = listOf(DiningOccasion.CITA, DiningOccasion.AMIGOS, DiningOccasion.EXOTICO),
             keyIngredients = listOf("Acceso en lancha", "Mariscos a la parrilla", "Caleta turquesa", "Selva"),
             editorialReview = "Una aventura gastronómica inolvidable: se llega en lancha desde el muelle de Boca de Tomatlán. Su terraza volada sobre agua cristalina y su parrilla marina valen cada minuto.",
@@ -644,7 +646,7 @@ object RestaurantCatalog {
             distanceMeters = 15800,
             isOpenNow = true,
             hoursLabel = "09:00 – 18:30",
-            imageRes = imgMexicana,
+            imageRes = imgMariscos,
             occasions = listOf(DiningOccasion.MERCADO, DiningOccasion.ANTOJO, DiningOccasion.AMIGOS),
             keyIngredients = listOf("Pescado frito entero", "Camarones al mojo", "Piso de arena", "Pueblo pesquero"),
             editorialReview = "El encanto sencillo de un pueblo de pescadores al sur de Vallarta. Ideal para comer pescado recién sacado del mar con los pies en la arena (recomendable llevar efectivo).",
@@ -657,7 +659,7 @@ object RestaurantCatalog {
             hasGlutenFreeOptions = true,
             mapQuery = "Mi Ranchito Boca de Tomatlan Jalisco",
         ),
-    ) + TaqueriasCatalog.all + MariscosCatalog.all + MercadosCatalog.all + CarneYVinoCatalog.all + CafeteriasCatalog.all + PizzeriasCatalog.all
+    ) + ZonaRomanticaCatalog.all + DesayunosCatalog.all + TaqueriasCatalog.all + MariscosCatalog.all + MercadosCatalog.all + CarneYVinoCatalog.all + CafeteriasCatalog.all + PizzeriasCatalog.all
 
     fun byId(id: String): Restaurant? = all.firstOrNull { it.id == id }
 }

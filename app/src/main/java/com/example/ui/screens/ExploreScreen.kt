@@ -26,6 +26,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
+import androidx.compose.material.icons.automirrored.rounded.MenuBook
 import androidx.compose.material.icons.automirrored.rounded.Sort
 import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material.icons.rounded.Casino
@@ -39,7 +40,6 @@ import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.LocalDining
 import androidx.compose.material.icons.rounded.LocalFireDepartment
 import androidx.compose.material.icons.rounded.LocationOn
-import androidx.compose.material.icons.rounded.MenuBook
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.SearchOff
@@ -117,6 +117,8 @@ fun ExploreScreen(
     onOpenPreferences: () -> Unit,
     onToggleLanguage: () -> Unit,
     onOpenTours: () -> Unit,
+    onOpenMercados: () -> Unit,
+    onOpenExperiencias: () -> Unit,
     onShuffleRecommendations: () -> Unit,
     onOpenRestaurant: (String) -> Unit,
     onToggleFavorite: (ScoredRestaurant) -> Unit,
@@ -382,7 +384,7 @@ fun ExploreScreen(
                                 contentAlignment = Alignment.Center,
                             ) {
                                 Icon(
-                                    imageVector = Icons.Rounded.MenuBook,
+                                    imageVector = Icons.AutoMirrored.Rounded.MenuBook,
                                     contentDescription = null,
                                     tint = MaterialTheme.colorScheme.onSecondary,
                                     modifier = Modifier.size(20.dp),
@@ -788,6 +790,48 @@ fun ExploreScreen(
                 }
             }
 
+            // Uploaded "EXPERIENCIAS LOCALES" banner button alongside the bottom banners
+            item(key = "experiencias_banner") {
+                Surface(
+                    onClick = onOpenExperiencias,
+                    shape = MaterialTheme.shapes.large,
+                    color = androidx.compose.ui.graphics.Color(0xFFD91E85),
+                    shadowElevation = 2.dp,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(start = 20.dp, end = 20.dp, top = 14.dp, bottom = 6.dp)
+                        .testTag("experiencias_banner_button"),
+                ) {
+                    Image(
+                        painter = painterResource(id = R.drawable.img_experiencias_locales_banner),
+                        contentDescription = stringResource(R.string.exp_banner_cd),
+                        contentScale = ContentScale.FillWidth,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
+            }
+
+            // Uploaded "TIANGUIS Y MERCADOS" banner button above Tours
+            item(key = "mercados_banner") {
+                Surface(
+                    onClick = onOpenMercados,
+                    shape = MaterialTheme.shapes.large,
+                    color = androidx.compose.ui.graphics.Color(0xFFD61F00),
+                    shadowElevation = 2.dp,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(start = 20.dp, end = 20.dp, top = 6.dp, bottom = 6.dp)
+                        .testTag("mercados_banner_button"),
+                ) {
+                    Image(
+                        painter = painterResource(id = R.drawable.img_tianguis_mercados_banner),
+                        contentDescription = stringResource(R.string.mercados_banner_cd),
+                        contentScale = ContentScale.FillWidth,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
+            }
+
             // Uploaded "TOURS Y GUIAS" banner button at the bottom of the app
             item(key = "tours_banner") {
                 Surface(
@@ -797,7 +841,7 @@ fun ExploreScreen(
                     shadowElevation = 2.dp,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 20.dp, vertical = 14.dp)
+                        .padding(start = 20.dp, end = 20.dp, top = 6.dp, bottom = 14.dp)
                         .testTag("tours_banner_button"),
                 ) {
                     Image(

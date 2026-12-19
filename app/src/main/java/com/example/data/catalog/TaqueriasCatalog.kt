@@ -16,7 +16,7 @@ object TaqueriasCatalog {
 
     private val imgBrasa = R.drawable.img_cuisine_brasa_1797637850997
     private val imgMexicana = R.drawable.img_cuisine_mexicana_1797637851798
-    private val imgMariscos = R.drawable.img_cuisine_japonesa_1797637851232
+    private val imgMariscos = R.drawable.img_food_mariscos
 
     private fun tacoPlace(
         id: String,

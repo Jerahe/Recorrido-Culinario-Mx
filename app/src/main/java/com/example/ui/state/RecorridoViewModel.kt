@@ -30,6 +30,7 @@ enum class AppTab {
     MATCHER,
     BLOG,
     SAVED,
+    REWARDS,
 }
 
 data class FilterState(
@@ -85,10 +86,13 @@ data class RecorridoUiState(
     val wantToTryItems: List<ScoredRestaurant> = emptyList(),
     val visitedItems: List<ScoredRestaurant> = emptyList(),
     val visitedZoneCount: Int = 0,
+    val visitedZones: Set<CulinaryZone> = emptySet(),
     val totalZoneCount: Int = CulinaryZone.entries.size,
     val triedBlogDishIds: Set<String> = emptySet(),
     val language: AppLanguage = AppLanguage.ES,
     val showTours: Boolean = false,
+    val showMercados: Boolean = false,
+    val showExperiencias: Boolean = false,
 )
 
 private data class NavState(
@@ -96,6 +100,8 @@ private data class NavState(
     val selectedRestaurantId: String? = null,
     val showPreferences: Boolean = false,
     val showTours: Boolean = false,
+    val showMercados: Boolean = false,
+    val showExperiencias: Boolean = false,
     val savedTab: SavedListType = SavedListType.FAVORITE,
 )
 
@@ -219,7 +225,8 @@ class RecorridoViewModel(
             .filter { it.savedEntry.listType == SavedListType.VISITED }
             .sortedByDescending { it.savedEntry.updatedAt }
 
-        val visitedZones = visited.map { it.restaurant.zone }.toSet().size
+        val visitedZonesSet = visited.map { it.restaurant.zone }.toSet()
+        val visitedZones = visitedZonesSet.size
 
         val featuredId = featured?.restaurant?.id
         val homeRecommendations = allScored
@@ -245,9 +252,12 @@ class RecorridoViewModel(
             wantToTryItems = wantToTry,
             visitedItems = visited,
             visitedZoneCount = visitedZones,
+            visitedZones = visitedZonesSet,
             triedBlogDishIds = triedBlogDishes,
             language = language,
             showTours = nav.showTours,
+            showMercados = nav.showMercados,
+            showExperiencias = nav.showExperiencias,
         )
     }.stateIn(
         scope = viewModelScope,
@@ -256,7 +266,15 @@ class RecorridoViewModel(
     )
 
     fun selectTab(tab: AppTab) {
-        navState.update { it.copy(currentTab = tab, selectedRestaurantId = null, showTours = false) }
+        navState.update {
+            it.copy(
+                currentTab = tab,
+                selectedRestaurantId = null,
+                showTours = false,
+                showMercados = false,
+                showExperiencias = false,
+            )
+        }
     }
 
     fun openRestaurant(restaurantId: String) {
@@ -268,11 +286,59 @@ class RecorridoViewModel(
     }
 
     fun openTours() {
-        navState.update { it.copy(showTours = true, selectedRestaurantId = null) }
+        navState.update {
+            it.copy(showTours = true, showMercados = false, showExperiencias = false, selectedRestaurantId = null)
+        }
     }
 
     fun closeTours() {
         navState.update { it.copy(showTours = false) }
+    }
+
+    fun openMercados() {
+        navState.update {
+            it.copy(showMercados = true, showTours = false, showExperiencias = false, selectedRestaurantId = null)
+        }
+    }
+
+    fun closeMercados() {
+        navState.update { it.copy(showMercados = false) }
+    }
+
+    fun openExperiencias() {
+        navState.update {
+            it.copy(showExperiencias = true, showTours = false, showMercados = false, selectedRestaurantId = null)
+        }
+    }
+
+    fun closeExperiencias() {
+        navState.update { it.copy(showExperiencias = false) }
+    }
+
+    fun exploreZone(zone: CulinaryZone) {
+        filterState.value = FilterState(selectedZone = zone)
+        navState.update {
+            it.copy(
+                currentTab = AppTab.EXPLORE,
+                selectedRestaurantId = null,
+                showTours = false,
+                showMercados = false,
+                showExperiencias = false,
+            )
+        }
+    }
+
+    fun exploreExperience(zone: CulinaryZone, category: CuisineCategory?) {
+        filterState.value = FilterState(selectedZone = zone, selectedCategory = category)
+        navState.update {
+            it.copy(
+                currentTab = AppTab.EXPLORE,
+                selectedRestaurantId = null,
+                showTours = false,
+                showMercados = false,
+                showExperiencias = false,
+            )
+        }
     }
 
     fun setPreferencesVisible(visible: Boolean) {

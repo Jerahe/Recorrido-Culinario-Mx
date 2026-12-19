@@ -17,14 +17,16 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.MenuBook
+import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.Casino
+import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.Explore
-import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.outlined.BookmarkBorder
 import androidx.compose.material.icons.outlined.Casino
+import androidx.compose.material.icons.outlined.EmojiEvents
 import androidx.compose.material.icons.outlined.Explore
-import androidx.compose.material.icons.outlined.MenuBook
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.Icon
@@ -42,14 +44,18 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.R
 import com.example.ui.screens.BlogScreen
 import com.example.ui.screens.DetailScreen
+import com.example.ui.screens.ExperienciasScreen
 import com.example.ui.screens.ExploreScreen
 import com.example.ui.screens.MatcherScreen
+import com.example.ui.screens.MercadosScreen
 import com.example.ui.screens.PreferencesBottomSheet
+import com.example.ui.screens.RewardsScreen
 import com.example.ui.screens.SavedScreen
 import com.example.ui.screens.ToursScreen
 import com.example.ui.state.AppTab
@@ -82,8 +88,8 @@ private val destinations = listOf(
     NavDestination(
         tab = AppTab.BLOG,
         labelRes = R.string.nav_blog,
-        selectedIcon = Icons.Filled.MenuBook,
-        unselectedIcon = Icons.Outlined.MenuBook,
+        selectedIcon = Icons.AutoMirrored.Filled.MenuBook,
+        unselectedIcon = Icons.AutoMirrored.Outlined.MenuBook,
         testTag = "nav_blog",
     ),
     NavDestination(
@@ -92,6 +98,13 @@ private val destinations = listOf(
         selectedIcon = Icons.Filled.Bookmark,
         unselectedIcon = Icons.Outlined.BookmarkBorder,
         testTag = "nav_saved",
+    ),
+    NavDestination(
+        tab = AppTab.REWARDS,
+        labelRes = R.string.nav_rewards,
+        selectedIcon = Icons.Filled.EmojiEvents,
+        unselectedIcon = Icons.Outlined.EmojiEvents,
+        testTag = "nav_rewards",
     ),
 )
 
@@ -105,6 +118,8 @@ fun RecorridoApp(viewModel: RecorridoViewModel) {
     val rootDestination = when {
         selectedRestaurant != null -> "detail_${selectedRestaurant.restaurant.id}"
         uiState.showTours -> "tours"
+        uiState.showMercados -> "mercados"
+        uiState.showExperiencias -> "experiencias"
         else -> "main"
     }
 
@@ -122,6 +137,20 @@ fun RecorridoApp(viewModel: RecorridoViewModel) {
         when {
             dest == "tours" -> {
                 ToursScreen(onBack = viewModel::closeTours)
+            }
+            dest == "mercados" -> {
+                MercadosScreen(
+                    allScored = uiState.allScored,
+                    onBack = viewModel::closeMercados,
+                    onOpenRestaurant = viewModel::openRestaurant,
+                    onToggleFavorite = viewModel::toggleFavorite,
+                )
+            }
+            dest == "experiencias" -> {
+                ExperienciasScreen(
+                    onBack = viewModel::closeExperiencias,
+                    onExploreStops = viewModel::exploreExperience,
+                )
             }
             dest.startsWith("detail_") && selectedRestaurant != null -> {
                 DetailScreen(
@@ -194,7 +223,14 @@ private fun AdaptiveMainShell(
                                     savedCount = savedCount,
                                 )
                             },
-                            label = { Text(stringResource(dest.labelRes)) },
+                            label = {
+                                Text(
+                                    text = stringResource(dest.labelRes),
+                                    maxLines = 1,
+                                    softWrap = false,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            },
                             modifier = Modifier.testTag(dest.testTag),
                         )
                     }
@@ -229,7 +265,14 @@ private fun AdaptiveMainShell(
                                             savedCount = savedCount,
                                         )
                                     },
-                                    label = { Text(stringResource(dest.labelRes)) },
+                                    label = {
+                                        Text(
+                                            text = stringResource(dest.labelRes),
+                                            maxLines = 1,
+                                            softWrap = false,
+                                            overflow = TextOverflow.Ellipsis,
+                                        )
+                                    },
                                     colors = NavigationBarItemDefaults.colors(
                                         selectedIconColor = MaterialTheme.colorScheme.onPrimaryContainer,
                                         selectedTextColor = MaterialTheme.colorScheme.primary,
@@ -307,6 +350,8 @@ private fun TabContent(
                 onOpenPreferences = { viewModel.setPreferencesVisible(true) },
                 onToggleLanguage = viewModel::toggleLanguage,
                 onOpenTours = viewModel::openTours,
+                onOpenMercados = viewModel::openMercados,
+                onOpenExperiencias = viewModel::openExperiencias,
                 onShuffleRecommendations = viewModel::shuffleHomeRecommendations,
                 onOpenRestaurant = viewModel::openRestaurant,
                 onToggleFavorite = viewModel::toggleFavorite,
@@ -339,6 +384,12 @@ private fun TabContent(
                     viewModel.savePersonalNote(scored.restaurant.id, scored.savedEntry, rating, note)
                 },
                 onExploreClick = { viewModel.selectTab(AppTab.EXPLORE) },
+            )
+
+            AppTab.REWARDS -> RewardsScreen(
+                uiState = uiState,
+                onExploreClick = { viewModel.selectTab(AppTab.EXPLORE) },
+                onExploreZone = viewModel::exploreZone,
             )
         }
     }

@@ -1,9 +1,9 @@
 package com.example.ui.screens
 
 import android.content.Intent
-import android.net.Uri
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
+import androidx.core.net.toUri
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -94,6 +94,7 @@ fun ToursScreen(
 
     val context = LocalContext.current
     val language = LocalAppLanguage.current
+    val browserErrorMsg = stringResource(R.string.intent_error_browser)
     var selectedCategory by remember { mutableStateOf<TourCategory?>(null) }
 
     val providers = remember(selectedCategory) {
@@ -228,12 +229,12 @@ fun ToursScreen(
                     onOpenWebsite = {
                         try {
                             context.startActivity(
-                                Intent(Intent.ACTION_VIEW, Uri.parse(provider.websiteUrl)),
+                                Intent(Intent.ACTION_VIEW, provider.websiteUrl.toUri()),
                             )
                         } catch (_: Exception) {
                             Toast.makeText(
                                 context,
-                                context.getString(R.string.intent_error_browser),
+                                browserErrorMsg,
                                 Toast.LENGTH_SHORT,
                             ).show()
                         }

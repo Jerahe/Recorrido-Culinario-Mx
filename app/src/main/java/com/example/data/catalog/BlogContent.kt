@@ -84,7 +84,7 @@ object BlogContent {
             region = "Clásico jalisciense · El Pitillal, PV",
             recommendedRestaurantId = "cenaduria-dona-ines",
             recommendedRestaurantName = "Cenaduría Doña Inés",
-            imageRes = R.drawable.img_cuisine_brasa_1797637850997,
+            imageRes = R.drawable.img_food_mercados,
         ),
         BlogDishFeature(
             id = "tacos-de-ojo",
@@ -147,7 +147,7 @@ object BlogContent {
             region = "Jalisco classic · El Pitillal, PV",
             recommendedRestaurantId = "cenaduria-dona-ines",
             recommendedRestaurantName = "Cenaduría Doña Inés",
-            imageRes = R.drawable.img_cuisine_brasa_1797637850997,
+            imageRes = R.drawable.img_food_mercados,
         ),
         BlogDishFeature(
             id = "tacos-de-ojo",

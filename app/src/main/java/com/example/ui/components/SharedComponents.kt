@@ -3,7 +3,6 @@ package com.example.ui.components
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -46,9 +45,7 @@ import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -245,10 +242,8 @@ fun HeroRestaurantCard(
                 .fillMaxWidth()
                 .aspectRatio(16f / 11f),
         ) {
-            Image(
-                painter = painterResource(id = r.imageRes),
-                contentDescription = r.name,
-                contentScale = ContentScale.Crop,
+            RestaurantPhotoBanner(
+                restaurant = r,
                 modifier = Modifier.fillMaxSize(),
             )
 
@@ -379,10 +374,8 @@ fun RestaurantListCard(
                     .padding(10.dp)
                     .clip(MaterialTheme.shapes.medium),
             ) {
-                Image(
-                    painter = painterResource(id = r.imageRes),
-                    contentDescription = r.name,
-                    contentScale = ContentScale.Crop,
+                RestaurantPhotoBanner(
+                    restaurant = r,
                     modifier = Modifier.fillMaxSize(),
                 )
                 Box(
@@ -433,6 +426,12 @@ fun RestaurantListCard(
                                     .size(14.dp),
                             )
                         }
+                    }
+                    Box(
+                        modifier = Modifier.weight(1f),
+                        contentAlignment = Alignment.CenterEnd,
+                    ) {
+                        RestaurantSignaturePill(restaurant = r)
                     }
                 }
             }

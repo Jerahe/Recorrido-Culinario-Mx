@@ -5,7 +5,7 @@ import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.Image
+import androidx.core.net.toUri
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -76,10 +76,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -91,6 +89,7 @@ import com.example.data.model.SignatureDish
 import com.example.ui.components.FavoriteIconButton
 import com.example.ui.components.MatchBadge
 import com.example.ui.components.OpenStatusPill
+import com.example.ui.components.RestaurantPhotoBanner
 import com.example.ui.components.formatDistance
 import com.example.ui.components.formatRating
 import com.example.ui.i18n.cityRes
@@ -144,10 +143,8 @@ fun DetailScreen(
                         .fillMaxWidth()
                         .height(310.dp),
                 ) {
-                    Image(
-                        painter = painterResource(id = r.imageRes),
-                        contentDescription = r.name,
-                        contentScale = ContentScale.Crop,
+                    RestaurantPhotoBanner(
+                        restaurant = r,
                         modifier = Modifier.fillMaxSize(),
                     )
                     Box(
@@ -759,10 +756,8 @@ private fun SimilarPlaceCard(
         elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
     ) {
         Column {
-            Image(
-                painter = painterResource(id = r.imageRes),
-                contentDescription = r.name,
-                contentScale = ContentScale.Crop,
+            RestaurantPhotoBanner(
+                restaurant = r,
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(110.dp),
@@ -788,12 +783,12 @@ private fun SimilarPlaceCard(
 }
 
 private fun openInMaps(context: Context, query: String) {
-    val geoUri = Uri.parse("geo:0,0?q=${Uri.encode(query)}")
+    val geoUri = "geo:0,0?q=${Uri.encode(query)}".toUri()
     val mapIntent = Intent(Intent.ACTION_VIEW, geoUri)
     try {
         context.startActivity(mapIntent)
     } catch (_: Exception) {
-        val webUri = Uri.parse("https://www.google.com/maps/search/?api=1&query=${Uri.encode(query)}")
+        val webUri = "https://www.google.com/maps/search/?api=1&query=${Uri.encode(query)}".toUri()
         try {
             context.startActivity(Intent(Intent.ACTION_VIEW, webUri))
         } catch (_: Exception) {

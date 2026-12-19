@@ -1,6 +1,7 @@
 package com.example.data.local
 
 import android.content.Context
+import androidx.core.content.edit
 import com.example.data.model.AppLanguage
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -28,7 +29,7 @@ class LanguageStore(context: Context) {
 
     fun setLanguage(language: AppLanguage) {
         if (_language.value == language) return
-        prefs.edit().putString(KEY_LANGUAGE, language.code).apply()
+        prefs.edit { putString(KEY_LANGUAGE, language.code) }
         _language.value = language
     }
 

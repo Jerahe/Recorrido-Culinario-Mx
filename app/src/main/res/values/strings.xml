@@ -7,6 +7,7 @@
     <string name="nav_matcher">Elegir</string>
     <string name="nav_blog">Blog</string>
     <string name="nav_saved">Mi Ruta</string>
+    <string name="nav_rewards">Recompensas</string>
 
     <!-- Greetings & headers -->
     <string name="greeting_morning">Buenos días · Desayunos</string>
@@ -203,4 +204,72 @@
     <string name="tours_visit_website">Visitar sitio oficial</string>
     <string name="tours_tip_title">Consejo antes de reservar</string>
     <string name="tours_tip_body">Pide verificar la credencial federal SECTUR vigente de tu guía. Para Islas Marietas, reserva con anticipación y contempla el brazalete oficial de conservación CONANP.</string>
+
+    <!-- Tianguis & Mercados -->
+    <string name="mercados_banner_cd">Tianguis y mercados de Puerto Vallarta</string>
+    <string name="mercados_screen_title">Tianguis y mercados</string>
+    <string name="mercados_intro">Conoce la esencia del comercio local en Puerto Vallarta: mercados municipales fijos, farmers markets de temporada y tianguis tradicionales sobre ruedas.</string>
+    <string name="mercados_filter_municipal">Municipales</string>
+    <string name="mercados_filter_farmers">Farmers markets</string>
+    <string name="mercados_filter_tianguis">Tianguis</string>
+    <string name="mercados_count_fmt">%1$d mercados y tianguis</string>
+    <string name="mercados_tip_title">Consejo para tu visita</string>
+    <string name="mercados_tip_body">Lleva efectivo en billetes pequeños y bolsa reutilizable. Los farmers markets abren principalmente en temporada alta (noviembre a abril).</string>
+
+    <!-- Recompensas / Culinary Passport -->
+    <string name="rewards_eyebrow">Pasaporte gastronómico</string>
+    <string name="rewards_headline">Tus recompensas</string>
+    <string name="rewards_subtitle">Suma puntos, desbloquea insignias y sella cada zona mientras descubres Puerto Vallarta.</string>
+    <string name="rewards_points_label">pts</string>
+    <string name="rewards_level_prefix">Nivel %1$d</string>
+    <string name="rewards_level_1">Curioso del sabor</string>
+    <string name="rewards_level_2">Explorador vallartense</string>
+    <string name="rewards_level_3">Catador local</string>
+    <string name="rewards_level_4">Embajador culinario</string>
+    <string name="rewards_next_level_fmt">Te faltan %1$d pts para «%2$s»</string>
+    <string name="rewards_max_level">¡Alcanzaste el nivel máximo del recorrido!</string>
+    <string name="rewards_stat_visited">Visitados</string>
+    <string name="rewards_stat_badges">Insignias</string>
+    <string name="rewards_stat_notes">Notas</string>
+    <string name="rewards_badges_section">Insignias del recorrido</string>
+    <string name="rewards_badge_unlocked">Desbloqueada</string>
+    <string name="rewards_badge_first_stop_title">Primera parada</string>
+    <string name="rewards_badge_first_stop_desc">Marca tu primer lugar como visitado.</string>
+    <string name="rewards_badge_collector_title">Coleccionista</string>
+    <string name="rewards_badge_collector_desc">Guarda 5 lugares en favoritos.</string>
+    <string name="rewards_badge_critic_title">Cronista de sabor</string>
+    <string name="rewards_badge_critic_desc">Escribe 3 notas de cata.</string>
+    <string name="rewards_badge_zones_title">Explorador de zonas</string>
+    <string name="rewards_badge_zones_desc">Visita 4 zonas distintas de Vallarta.</string>
+    <string name="rewards_badge_brave_title">Paladar valiente</string>
+    <string name="rewards_badge_brave_desc">Prueba 3 platillos del reto del blog.</string>
+    <string name="rewards_badge_master_title">Maestro vallartense</string>
+    <string name="rewards_badge_master_desc">Visita 10 lugares del directorio.</string>
+    <string name="rewards_stamps_section">Sellos por zona</string>
+    <string name="rewards_stamps_hint">Toca una zona para ver sus lugares y conseguir tu sello al marcarlos como visitados.</string>
+    <string name="rewards_stamp_done">Sellado</string>
+    <string name="rewards_stamp_pending">Pendiente</string>
+    <string name="rewards_how_title">Cómo sumar puntos</string>
+    <string name="rewards_how_visited">Marcar lugar como visitado</string>
+    <string name="rewards_how_zone">Sellar una nueva zona gastronómica</string>
+    <string name="rewards_how_blog">Probar un platillo del reto del blog</string>
+    <string name="rewards_how_note">Escribir una nota de cata</string>
+    <string name="rewards_how_favorite">Guardar un lugar en favoritos</string>
+    <string name="rewards_how_want">Agregar un lugar a «Por probar»</string>
+    <string name="rewards_cta_explore">Explorar lugares y sumar puntos</string>
+    <string name="rewards_local_note">Tu progreso se guarda en este dispositivo y se calcula con tu actividad real dentro de la guía.</string>
+
+    <!-- Experiencias Locales -->
+    <string name="exp_banner_cd">Experiencias locales propias de Recorrido Culinario Mx</string>
+    <string name="exp_screen_title">Experiencias locales</string>
+    <string name="exp_intro">Rutas y planes propios creados por Recorrido Culinario Mx para descubrir Puerto Vallarta como local: caminatas taqueras, mercados, cafés, senderos costeros y noches de barrio.</string>
+    <string name="exp_badge_brand">Recorrido Culinario Mx</string>
+    <string name="exp_cat_walk">Rutas a pie</string>
+    <string name="exp_cat_coast">Mar y sendero</string>
+    <string name="exp_cat_tasting">Sabores y café</string>
+    <string name="exp_cat_neighborhoods">Barrios y mercados</string>
+    <string name="exp_view_stops">Ver paradas</string>
+    <string name="exp_open_map">Punto inicio</string>
+    <string name="exp_tip_title">Cómo vivir tu experiencia</string>
+    <string name="exp_tip_body">Todas estas rutas están pensadas para hacerse a tu propio ritmo y sin costo de intermediarios. Toca «Ver paradas» para explorar los restaurantes y puestos reales de esa zona.</string>
 </resources>
